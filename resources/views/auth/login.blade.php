@@ -18,6 +18,7 @@
 
       <form method="POST" action="{{ route('login') }}">
         @csrf
+        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
         <div class="mb-3">
           <label>Email</label>
           <input type="email" name="email" class="form-control" required autofocus>
@@ -32,3 +33,12 @@
   </div>
 </body>
 </html>
+<script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
+
+<script>
+grecaptcha.ready(function() {
+    grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {action: 'register'}).then(function(token) {
+        document.getElementById('g-recaptcha-response').value = token;
+    });
+});
+</script>
