@@ -3,7 +3,10 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\StokController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,4 +35,12 @@ Route::middleware('auth', 'check.role')->group(function () {
     Route::resource('roles', RoleController::class);
     Route::resource('menus', MenuController::class);
     Route::resource('users', UserController::class);
+    Route::resource('obat', ObatController::class);
+    Route::resource('supplier', SupplierController::class);
+
+    Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
+    Route::get('/stok/masuk', [StokController::class, 'createMasuk'])->name('stok.masuk');
+    Route::get('/stok/keluar', [StokController::class, 'createKeluar'])->name('stok.keluar');
+    Route::post('/stok/store', [StokController::class, 'store'])->name('stok.store');
+
 });
