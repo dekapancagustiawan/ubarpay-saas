@@ -2,6 +2,15 @@
 
 @section('content')
 <div class="card">
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <div class="card-header d-flex justify-content-between align-items-center">
         <h4 class="mb-0">Edit Obat — {{ $obat->nama }}</h4>
         <a href="{{ route('obat.index') }}" class="btn btn-secondary btn-sm">← Kembali</a>
@@ -23,6 +32,16 @@
                 @error('nama') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
 
+            <div class="mb-3">
+                <label>Kategori</label>
+                <select name="kategori_id" class="form-control" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    @foreach($kategori as $k)
+                    <option value="{{ $k->id }}" {{ old('kategori_id', $obat->kategori_id) == $k->id ? 'selected' : '' }} >{{ $k->nama }}</option>
+                    @endforeach
+                </select>
+            </div>
+
             <div class="col-md-6 mb-3">
                 <label>Jenis</label>
                 <input type="text" name="jenis" value="{{ old('jenis', $obat->jenis) }}" class="form-control">
@@ -34,14 +53,9 @@
             </div>
 
             <div class="col-md-6 mb-3">
-                <label>Harga Jual (Rp) <span class="text-danger">*</span></label>
-                <input type="number" name="harga_jual" value="{{ old('harga_jual', $obat->harga_jual) }}" step="0.01" class="form-control @error('harga_jual') is-invalid @enderror">
-                @error('harga_jual') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Harga Beli (Rp)</label>
-                <input type="number" name="harga_beli" value="{{ old('harga_beli', $obat->harga_beli) }}" step="0.01" class="form-control">
+                <label>Harga (Rp) <span class="text-danger">*</span></label>
+                <input type="number" name="harga" value="{{ old('harga', $obat->harga) }}" step="0.01" class="form-control @error('harga') is-invalid @enderror">
+                @error('harga') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
 
             <div class="col-md-6 mb-3">
@@ -54,22 +68,6 @@
                     </option>
                     @endforeach
                 </select>
-            </div>
-
-            <div class="col-md-3 mb-3">
-                <label>Stok</label>
-                <input type="number" name="stok" value="{{ old('stok', $obat->stok) }}" class="form-control" readonly>
-                <small class="text-muted">Gunakan menu stok masuk/keluar untuk ubah stok.</small>
-            </div>
-
-            <div class="col-md-3 mb-3">
-                <label>Stok Minimum</label>
-                <input type="number" name="min_stok" value="{{ old('min_stok', $obat->min_stok) }}" class="form-control">
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Tanggal Kadaluarsa</label>
-                <input type="date" name="kadaluarsa" value="{{ old('kadaluarsa', $obat->kadaluarsa) }}" class="form-control">
             </div>
 
             <div class="col-md-12 mb-3">

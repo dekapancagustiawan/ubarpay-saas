@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KategoriObatController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RoleController;
@@ -37,10 +39,13 @@ Route::middleware('auth', 'check.role')->group(function () {
     Route::resource('users', UserController::class);
     Route::resource('obat', ObatController::class);
     Route::resource('supplier', SupplierController::class);
+    Route::resource('kategori-obat', KategoriObatController::class);
+    Route::resource('customers', CustomerController::class);
 
     Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
     Route::get('/stok/masuk', [StokController::class, 'createMasuk'])->name('stok.masuk');
     Route::get('/stok/keluar', [StokController::class, 'createKeluar'])->name('stok.keluar');
-    Route::post('/stok/store', [StokController::class, 'store'])->name('stok.store');
+    Route::post('/masuk', [StokController::class, 'storeMasuk'])->name('stok.storeMasuk');
+    Route::post('/keluar', [StokController::class, 'storeKeluar'])->name('stok.storeKeluar');
 
 });

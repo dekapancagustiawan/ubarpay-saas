@@ -7,18 +7,35 @@ use Illuminate\Database\Eloquent\Model;
 
 class Obat extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
-        'kode', 'nama', 'jenis', 'dosis', 'harga_jual', 'harga_beli',
-        'supplier_id', 'stok', 'min_stok', 'kadaluarsa', 'is_active'
+        'kategori_id', 'kode', 'nama', 'jenis', 'dosis', 'harga', 'supplier_id'
     ];
+
+    public function kategori()
+    {
+        return $this->belongsTo(KategoriObat::class, 'kategori_id');
+    }
 
     public function supplier()
     {
-        return $this->belongsTo(Supplier::class);
+        return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 
-    public function stokLogs()
+    public function stoks()
     {
-        return $this->hasMany(StokLog::class);
+        return $this->hasMany(Stok::class);
+    }
+
+    public function transaksi()
+    {
+        return $this->hasMany(TransaksiObat::class);
+    }
+
+    // Total stok semua batch
+    public function getTotalStokAttribute()
+    {
+        return $this->stoks->sum('jumlah');
     }
 }

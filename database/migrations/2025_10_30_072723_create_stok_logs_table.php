@@ -11,15 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('stok_logs', function (Blueprint $table) {
+        Schema::create('stoks', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('obat_id');
-            $table->enum('tipe', ['masuk', 'keluar']);
-            $table->integer('jumlah');
-            $table->string('keterangan')->nullable();
+            $table->foreignId('obat_id')->constrained()->onDelete('cascade');
+            $table->string('batch')->nullable();
+            $table->date('tanggal_kadaluarsa')->nullable();
+            $table->integer('jumlah')->default(0);
+            $table->decimal('harga_beli', 12, 2)->nullable();
             $table->timestamps();
 
-            $table->foreign('obat_id')->references('id')->on('obats')->cascadeOnDelete();
+            $table->unique(['obat_id', 'batch', 'tanggal_kadaluarsa'], 'stok_unique_batch_exp');
         });
     }
 
@@ -28,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('stok_logs');
+        Schema::dropIfExists('stoks');
     }
 };

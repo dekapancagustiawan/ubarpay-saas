@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriObat;
 use App\Models\Obat;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
@@ -35,11 +36,12 @@ class ObatController extends Controller
     public function create()
     {
         $suppliers = Supplier::all();
+        $kategori = KategoriObat::all();
         $menus = Auth::user()->role->menus
             ->where('parent_id', null)
             ->where('is_active', true)
             ->sortBy('order');
-        return view('obat.create', compact('suppliers', 'menus'));
+        return view('obat.create', compact('suppliers', 'kategori', 'menus'));
     }
 
     /**
@@ -50,13 +52,12 @@ class ObatController extends Controller
         $validated = $request->validate([
             'kode' => 'required|unique:obats',
             'nama' => 'required',
-            'harga_jual' => 'required|numeric',
+            'harga' => 'required|numeric',
         ]);
 
-        Obat::create($validated + [
+        $send = Obat::create($validated + [
             'supplier_id' => $request->supplier_id,
-            'stok' => $request->stok ?? 0,
-            'kadaluarsa' => $request->kadaluarsa,
+            'kategori_id' => $request->kategori_id,
             'jenis' => $request->jenis,
             'dosis' => $request->dosis
         ]);
@@ -83,7 +84,8 @@ class ObatController extends Controller
             ->sortBy('order');
 
         $suppliers = Supplier::all();
-        return view('obat.edit', compact('obat', 'suppliers', 'menus'));
+        $kategori = KategoriObat::all();
+        return view('obat.edit', compact('obat', 'suppliers', 'kategori', 'menus'));
     }
 
     /**
@@ -93,12 +95,11 @@ class ObatController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required',
-            'harga_jual' => 'required|numeric',
+            'harga' => 'required|numeric',
         ]);
 
         $obat->update($validated + [
             'supplier_id' => $request->supplier_id,
-            'kadaluarsa' => $request->kadaluarsa,
             'jenis' => $request->jenis,
             'dosis' => $request->dosis
         ]);

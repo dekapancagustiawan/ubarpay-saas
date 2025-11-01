@@ -17,13 +17,8 @@ return new class extends Migration
             $table->string('nama');
             $table->string('jenis')->nullable();
             $table->string('dosis')->nullable();
-            $table->decimal('harga_jual', 12, 2);
-            $table->decimal('harga_beli', 12, 2)->nullable();
-            $table->unsignedBigInteger('supplier_id')->nullable();
-            $table->integer('stok')->default(0);
-            $table->integer('min_stok')->default(10);
-            $table->date('kadaluarsa')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->decimal('harga', 12, 2)->default(0);
+            $table->foreignId('supplier_id')->nullable()->constrained()->onDelete('set null');
             $table->timestamps();
         });
     }

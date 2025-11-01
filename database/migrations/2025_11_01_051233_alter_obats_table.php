@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('stok_logs', function (Blueprint $table) {
-            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
+        Schema::table('obats', function (Blueprint $table) {
+            $table->foreignId('kategori_id')->constrained('kategori_obats')->cascadeOnDelete();
         });
     }
 
@@ -21,9 +21,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('stok_logs', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
-            $table->dropColumn('user_id');
+        Schema::table('obats', function (Blueprint $table) {
+            $table->dropForeign(['kategori_id']);
+            $table->dropColumn('kategori_id');
         });
     }
 };

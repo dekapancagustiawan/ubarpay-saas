@@ -17,9 +17,7 @@
             <th>Kode</th>
             <th>Nama</th>
             <th>Jenis</th>
-            <th>Stok</th>
             <th>Supplier</th>
-            <th>Kadaluarsa</th>
             <th>Aksi</th>
         </tr>
     </thead>
@@ -29,9 +27,7 @@
             <td>{{ $obat->kode }}</td>
             <td>{{ $obat->nama }}</td>
             <td>{{ $obat->jenis }}</td>
-            <td>{{ $obat->stok }}</td>
             <td>{{ $obat->supplier->nama ?? '-' }}</td>
-            <td>{{ $obat->kadaluarsa }}</td>
             <td>
                 <a href="{{ route('obat.edit', $obat) }}" class="btn btn-sm btn-info">Edit</a>
                 <form action="{{ route('obat.destroy', $obat) }}" method="POST" class="d-inline">
