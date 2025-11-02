@@ -10,6 +10,8 @@
   {{-- Bootstrap Icons --}}
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
+  <script src="//unpkg.com/alpinejs" defer></script>
+
   <style>
     body {
       background-color: #f8f9fa;

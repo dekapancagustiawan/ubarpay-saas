@@ -46,6 +46,8 @@ Route::middleware('auth', 'check.role')->group(function () {
     Route::get('/stok/masuk', [StokController::class, 'createMasuk'])->name('stok.masuk');
     Route::get('/stok/keluar', [StokController::class, 'createKeluar'])->name('stok.keluar');
     Route::post('/masuk', [StokController::class, 'storeMasuk'])->name('stok.storeMasuk');
-    Route::post('/keluar', [StokController::class, 'storeKeluar'])->name('stok.storeKeluar');
+
+    Route::post('transaksi-obat/keluar', [StokController::class, 'storeKeluar'])->name('transaksi-obat.store');
+    Route::get('transaksi-obat/cetak', [StokController::class, 'cetak'])->name('transaksi-obat.cetak');
 
 });

@@ -38,4 +38,10 @@
 
     {{ $stoks->links() }}
 </div>
+    @if(session('print_url'))
+        <script>
+            // buka tab baru otomatis
+            window.open('{{ session('print_url') }}', '_blank');
+        </script>
+    @endif
 @endsection
