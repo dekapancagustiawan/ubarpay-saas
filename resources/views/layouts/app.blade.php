@@ -1,137 +1,341 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'Dashboard')</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Sistem Informasi Layanan TIK">
+    <meta name="author" content="Diskominfoarpus @Yudi Setiadi Permana">
+    <meta name="keywords" content="sistem informasi, layanan, tik, diskominfoarpus, kota cimahi, e-gov, subdomain, email">
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
 
-  {{-- Bootstrap 5 --}}
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  {{-- Bootstrap Icons --}}
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
 
-  <script src="//unpkg.com/alpinejs" defer></script>
+    <title>
+        @if(View::hasSection('title'))
+            @yield('title') -
+        @endif
+        UberPay
+    </title>
 
-  <style>
-    body {
-      background-color: #f8f9fa;
-    }
-    .sidebar {
-      width: 240px;
-      min-height: 100vh;
-      background: #212529;
-      color: white;
-    }
-    .sidebar a {
-      color: #adb5bd;
-      text-decoration: none;
-      display: block;
-      padding: 10px 15px;
-      border-radius: 4px;
-    }
-    .sidebar a.active, .sidebar a:hover {
-      background-color: #495057;
-      color: #fff;
-    }
-  </style>
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url('assets/img/brand/silatik-favicon.png') }}" type="image/png">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="{{ url('assets/vendor/@fortawesome/fontawesome-free/css/all.min.css') }}" type="text/css">
+
+    <!-- Page plugins -->
+    <link rel="stylesheet" type="text/css" href="{{ url('assets/vendor/datatable-bs4/datatables.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.5/css/buttons.dataTables.min.css">
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous"> -->
+    <link rel="stylesheet" type="text/css" shref="{{ url('assets/vendor/sweetalert2/dist/sweetalert2.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url('assets/vendor/select2/dist/css/select2.min.css') }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url('assets/css/tabler.min.css') }}"/>
+    <link rel="stylesheet" href="{{ url('assets/css/tabler-flags.min.css') }}"/>
+    <link rel="stylesheet" href="{{ url('assets/css/tabler-payments.min.css') }}"/>
+    <link rel="stylesheet" href="{{ url('assets/css/tabler-vendors.min.css') }}"/>
+    <link rel="stylesheet" href="{{ url('assets/css/demo.min.css') }}"/>
+    <link rel="stylesheet" href="{{ url('assets/css/custom.css') }}" type="text/css">
+
+    @stack('module-styles')
 </head>
 
-<body>
-  <div class="d-flex">
-    {{-- Sidebar --}}
-    <div class="sidebar p-3">
-      <h4 class="text-white mb-4">Admin Panel</h4>
-      <ul class="nav flex-column">
-        @foreach ($menus as $menu)
-          @if ($menu->is_active)
-            <li class="mb-2">
-              @if ($menu->children->count() > 0)
-                {{-- Menu dengan Submenu --}}
-                <div class="fw-bold mb-1">
-                  <i class="{{ $menu->icon ?? 'bi bi-folder' }}"></i> {{ $menu->title }}
-                </div>
-                <ul class="nav flex-column ms-3">
-                  @foreach ($menu->children as $child)
-                    @if ($child->is_active)
-                      @php
-                          $link = '#';
-                          if ($child->route && Route::has($child->route)) {
-                              try {
-                                  $link = route($child->route);
-                              } catch (\Exception $e) {
-                                  // Route butuh parameter, biarkan tetap '#'
-                              }
-                          }
-                      @endphp
-                      <li>
-                        <a href="{{ $link }}" class="{{ request()->routeIs($child->route) ? 'active' : '' }}">
-                          <i class="{{ $child->icon ?? 'bi bi-dot' }} me-2"></i> {{ $child->title }}
-                        </a>
-                      </li>
-                    @endif
-                  @endforeach
-                </ul>
-              @else
-                {{-- Menu tanpa Submenu --}}
-                @php
-                    $link = '#';
-                    if ($menu->route && Route::has($menu->route)) {
-                        try {
-                            $link = route($menu->route);
-                        } catch (\Exception $e) {}
-                    }
-                @endphp
-                <a href="{{ $link }}" class="{{ request()->routeIs($menu->route) ? 'active' : '' }}">
-                  <i class="{{ $menu->icon ?? 'bi bi-circle' }} me-2"></i> {{ $menu->title }}
-                </a>
-              @endif
-            </li>
-          @endif
-
-        @endforeach
-      </ul>
-      {{-- <ul class="nav flex-column">
-        @foreach ($menus as $menu)
-        <li>
-            @if ($menu->children->count() > 0)
-              <div class="fw-bold"><i class="{{ $menu->icon }}"></i> {{ $menu->name }}</div>
-              <ul class="nav flex-column ms-3 mt-1">
-                  @foreach ($menu->children as $child)
-                  <li><a href="{{ $child->route ? route($child->route) : '#' }}" class="{{ request()->routeIs($child->route) ? 'active' : '' }}"><i class="{{ $child->icon }} me-2"></i> {{ $child->title }}</a></li>
-                  @endforeach
-              </ul>
-            @else
-            <a href="{{ $menu->route ? route($menu->route) : '#' }}" class="{{ request()->routeIs($menu->route) ? 'active' : '' }}">
-                <i class="{{ $menu->icon }} me-2"></i> {{ $menu->title }}
-            </a>
-            @endif
-        </li>
-        @endforeach
-      </ul> --}}
-
-      <hr class="text-secondary">
-      <a href="{{ url('/logout') }}" class="text-danger"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
-    </div>
-
-    {{-- Main Content --}}
-    <div class="flex-grow-1">
-      {{-- Navbar --}}
-      <nav class="navbar navbar-light bg-white border-bottom">
-        <div class="container-fluid">
-          <span class="navbar-text">
-            👋 Hai, {{ Auth::user()->name ?? 'User' }}
-          </span>
+<body class="antialiased">
+    <!-- PERMISSION BAR -->
+    {{-- <div class="position-relative bg-warning w-100 py-3 text-center d-none" id="permissionBar">
+        <div class="container text-white">
+            Izinkan mengirim notifikasi melalui aplikasi ini
+            <a href="javascript:void(0)" class="btn btn-sm btn-success rounded-pill btnNotification">Berikan Izin</a>
         </div>
-      </nav>
+    </div> --}}
+    <!-- END PERMISSION BAR -->
+    <div class="wrapper">
+        <!-- SIDEBAR -->
+        <aside class="navbar navbar-vertical navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <h1 class="navbar-brand navbar-brand-autodark">
+                    <a href="#">
+                        <img src="{{ url('assets/img/brand/silatik-web-text-white.png') }}" height="40" alt="UberPay" class="navbar-brand-image">
+                    </a>
+                </h1>
+                <div class="navbar-nav flex-row d-lg-none">
+                    <div class="nav-item dropdown d-none d-md-flex me-3">
+                        <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
+                            <!-- Download SVG icon from http://tabler-icons.io/i/bell -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
+                            <span class="badge bg-red"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus ad amet consectetur exercitationem fugiat in ipsa ipsum, natus odio quidem quod repudiandae sapiente. Amet debitis et magni maxime necessitatibus ullam.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
+                            <span class="avatar bg-primary text-white rounded-circle">SA</span>
+                            <div class="d-none d-xl-block ps-2">
+                                <div>{{ Auth::user()->name }}</div>
+                                <div class="mt-1 small text-muted">Nama Group nya</div>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                            <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a>
+                            <a href="{{ url('notification') }}" class="dropdown-item">Pemberitahuan</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
+                            <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <ul class="navbar-nav pt-lg-3">
+                        @foreach ($menus as $menu)
+                            @if ($menu->is_active)
+                                @if ($menu->children->count() > 0)
+                                    <li class="nav-item my-1 {{ request()->routeIs($menu->route) ? 'active' : '' }}">
+                                        <a class="nav-link nav-link-main accordion-heading {{ request()->routeIs($menu->route) ? '' : 'collapsed' }}" data-target="#menu_{{ $menu->id }}" data-toggle="collapse" aria-expanded="{{ request()->routeIs($menu->route) ? true : false }}">
+                                            <span class="nav-link-icon d-md-none d-lg-inline-block me-2">
+                                                <i data-feather="{{ $menu->icon }}"></i>
+                                            </span>
+                                            <span class="nav-link-title">{{ $menu->title }}</span>
+                                            <span class="ms-auto">
+                                                <i data-feather="chevron-down" width="10" height="10"></i>
+                                            </span>
+                                        </a>
+                                        <ul class="collapse" id="menu_{{ $menu->id }}">
+                                            @foreach ($menu->children as $child)
+                                                @if ($child->is_active)
+                                                    @php
+                                                        $link = '#';
+                                                        if ($child->route && Route::has($child->route)) {
+                                                            try { $link = route($child->route); } catch (\Exception $e) {}
+                                                        }
+                                                    @endphp
+                                                    <li class="nav-item">
+                                                        <a href="{{ $link }}" class="nav-link {{ request()->routeIs($child->route) ? 'active' : '' }}">
+                                                            <i class="bi bi-dot me-2"></i>
+                                                            <span class="nav-link-title">{{ $child->title }}</span>
+                                                        </a>
+                                                    </li>
+                                                @endif
+                                            @endforeach
+                                        </ul>
+                                    </li>
+                                @else
+                                    @php
+                                        $link = '#';
+                                        if ($menu->route && Route::has($menu->route)) {
+                                            try { $link = route($menu->route); } catch (\Exception $e) {}
+                                        }
+                                    @endphp
+                                    <li class="nav-item my-1 ">
+                                        <a class="nav-link nav-link-main {{ request()->routeIs($menu->route) ? 'active' : '' }}" href="{{ $link }}" aria-expanded="false">
+                                            <span class="nav-link-icon d-md-none d-lg-inline-block me-2">
+                                                <i data-feather="{{ $menu->icon }}"></i>
+                                            </span>
+                                            <span class="nav-link-title">{{ $menu->title }}</span>
+                                        </a>
+                                    </li>
 
-      {{-- Content --}}
-      <main class="p-4">
-        @yield('content')
-      </main>
+                                @endif
+                            @endif
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </aside>
+        <!-- END SIDEBAR -->
+        <!-- HEADER -->
+        <header class="navbar navbar-expand-md navbar-light d-none d-lg-flex d-print-none">
+            <div class="container-xl">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-nav flex-row order-md-last">
+                    <!-- Notification -->
+                    {{-- @php $notif = NotifHelp::render(); @endphp --}}
+                    <div class="nav-item dropdown d-none d-md-flex me-3">
+                        <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
+                            {{-- {!! $notif['badge'] !!} --}}
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-card dropdown-notif">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="divide-y">
+                                        {{-- {!! $notif['list'] !!} --}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Notification -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
+                            <span class="avatar bg-primary text-white rounded-circle">SA</span>
+                            <div class="d-none d-xl-block ps-2">
+                                <div>{{ Auth::user()->name }}</div>
+                                <div class="mt-1 small text-muted">Nama Group</div>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                            <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a>
+                            <a href="{{ url('notification') }}" class="dropdown-item">Pemberitahuan</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
+                            <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
+                        </div>
+                    </div>
+                </div>
+                <div></div>
+            </div>
+
+        </header>
+        <!-- END HEADER -->
+        <div class="page-wrapper">
+            <div class="container-xl">
+                <div class="page-header d-print-none">
+                    <!-- Header Content -->
+                    @yield('nav')
+                </div>
+            </div>
+            <div class="page-body">
+                <div class="container-xl d-flex flex-column justify-content-center">
+                    <!-- Main Content -->
+                    @yield('content')
+                </div>
+            </div>
+            <footer class="footer footer-transparent d-print-none">
+                <div class="container">
+                    <div class="row text-center align-items-center flex-row-reverse">
+                        <div class="col-lg-auto ms-lg-auto">
+                            <ul class="list-inline list-inline-dots mb-0">
+                                <li class="list-inline-item"><a href="https://drive.cimahikota.go.id/s/A5pg24XCtECDe7S" class="link-secondary">Buku Panduan</a></li>
+                                <li class="list-inline-item"><a href="https://drive.cimahikota.go.id/s/wJSAGA6W7PPd64b" class="link-secondary">Video Panduan</a></li>
+                                <li class="list-inline-item"><a href="mailto:silatik@cimahikota.go.id" class="link-secondary">Bantuan</a></li>
+                              </li>
+                            </ul>
+                        </div>
+                        <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                            <ul class="list-inline list-inline-dots mb-0">
+                                <li class="list-inline-item">
+                                    &copy; 2025. Uberpay
+                                </li>
+                                <li class="list-inline-item">
+                                    IFIA
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
     </div>
-  </div>
 
-  {{-- Bootstrap JS --}}
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core -->
+    <script src="{{ url('assets/vendor/jquery/dist/jquery.min.js') }}"></script>
+    <script src="{{ url('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url('assets/vendor/datatable-bs4/datatables.min.js') }}"></script>
+    <script src="{{ url('assets/vendor/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js') }}"></script>
+    <script src="{{ url('assets/vendor/moment.min.js') }}"></script>
+    <script src="{{ url('assets/vendor/bootstrap-datetimepicker.js') }}"></script>
+    <script src="{{ url('assets/vendor/bootstrap-datetimepicker.js') }}"></script>
+    <script src="{{ url('assets/vendor/shortcutjs/shortcut.js') }}"></script>
+    <script src="{{ url('assets/libs/litepicker/dist/litepicker.js') }}"></script>
+
+    <!-- Datatable -->
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.5/js/buttons.print.min.js"></script>
+
+    <!-- Optional JS -->
+    <script src="{{ url('assets/vendor/chart.js/dist/Chart.min.js') }}"></script>
+    <script src="{{ url('assets/vendor/chart.js/dist/Chart.extension.js') }}"></script>
+    <!-- <script src="{{ url('assets/vendor/sweetalert2/dist/sweetalert2.min.js') }}"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+    <script src="{{ url('assets/vendor/select2/dist/js/select2.min.js') }}"></script>
+
+    <!-- Jquery Validation -->
+    <script type="text/javascript" src="{{ url('assets/vendor/jquery-validation/jquery.validate.js') }}"></script>
+    <script type="text/javascript" src="{{ url('assets/vendor/jquery-validation/additional-methods.js') }}"></script>
+    <script type="text/javascript">
+    $(document).ready(function(){
+        jQuery.validator.addMethod("alphanumeric", function(value, element) {
+            return this.optional(element) || /^[\w.\%\-\_\&\(\)\s\,\?\!]+$/i.test(value);
+        }, "Letters, numbers, and underscores only please");
+    });
+    </script>
+    <!-- /Jquery Validation / -->
+    <!-- Custom -->
+    <script src="{{ url('assets/js/tabler.min.js') }}"></script>
+    <script type="text/javascript">
+    $(document).ready(function(){
+
+        // Feather Icon
+        feather.replace();
+
+        // Select2
+        $('.select2').select2();
+
+        $('#datatable').DataTable({
+            responsive: true,
+            pageLength: 10,
+            language: {
+                "url": "{{ url('assets/json/datatable-id.json') }}",
+                // paginate: {
+                //     next: '<i class="fas fa-angle-right"></i>',
+                //     previous: '<i class="fas fa-angle-left"></i>'
+                // }
+            }
+        });
+
+        $('.datatable').ready(function(){
+            feather.replace();
+        });
+
+        $('.div-link').click(function(){
+            var link = $(this).attr('data-link');
+
+            document.location = link;
+        });
+
+        // Notification
+        $('.btnNotification').click(function(){
+            Notification.requestPermission();
+            console.log("Request permission");
+        });
+
+
+        var permission = Notification.permission;
+
+        console.log(permission);
+
+        if(permission === 'default'){
+
+            console.log('show bar notif');
+
+            $('#permissionBar').removeClass('d-none');
+            $('#permissionBar').addClass('d-block');
+        }
+    });
+    </script>
+    @yield('script')
+
+    @stack('module-scripts')
 </body>
+
 </html>
