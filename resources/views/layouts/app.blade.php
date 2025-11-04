@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Sistem Informasi Layanan TIK">
-    <meta name="author" content="Diskominfoarpus @Yudi Setiadi Permana">
-    <meta name="keywords" content="sistem informasi, layanan, tik, diskominfoarpus, kota cimahi, e-gov, subdomain, email">
+    <meta name="description" content="UberPay">
+    <meta name="author" content="UberPay">
+    <meta name="keywords" content="uberpay, erp, apotek">
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -53,6 +53,12 @@
         </div>
     </div> --}}
     <!-- END PERMISSION BAR -->
+    @php
+        $name = Auth::user()->name;
+        $words = explode(' ', $name);
+        $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
+    @endphp
+
     <div class="wrapper">
         <!-- SIDEBAR -->
         <aside class="navbar navbar-vertical navbar-expand-lg navbar-dark">
@@ -82,7 +88,7 @@
                     </div>
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-                            <span class="avatar bg-primary text-white rounded-circle">SA</span>
+                            <span class="avatar bg-primary text-white rounded-circle">{{ $initials }}</span>
                             <div class="d-none d-xl-block ps-2">
                                 <div>{{ Auth::user()->name }}</div>
                                 <div class="mt-1 small text-muted">Nama Group nya</div>
@@ -182,7 +188,7 @@
                     <!-- End Notification -->
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
-                            <span class="avatar bg-primary text-white rounded-circle">SA</span>
+                            <span class="avatar bg-primary text-white rounded-circle">{{ $initials }}</span>
                             <div class="d-none d-xl-block ps-2">
                                 <div>{{ Auth::user()->name }}</div>
                                 <div class="mt-1 small text-muted">Nama Group</div>
@@ -220,9 +226,9 @@
                     <div class="row text-center align-items-center flex-row-reverse">
                         <div class="col-lg-auto ms-lg-auto">
                             <ul class="list-inline list-inline-dots mb-0">
-                                <li class="list-inline-item"><a href="https://drive.cimahikota.go.id/s/A5pg24XCtECDe7S" class="link-secondary">Buku Panduan</a></li>
-                                <li class="list-inline-item"><a href="https://drive.cimahikota.go.id/s/wJSAGA6W7PPd64b" class="link-secondary">Video Panduan</a></li>
-                                <li class="list-inline-item"><a href="mailto:silatik@cimahikota.go.id" class="link-secondary">Bantuan</a></li>
+                                <li class="list-inline-item"><a href="#" class="link-secondary">Buku Panduan</a></li>
+                                <li class="list-inline-item"><a href="#" class="link-secondary">Video Panduan</a></li>
+                                <li class="list-inline-item"><a href="#" class="link-secondary">Bantuan</a></li>
                               </li>
                             </ul>
                         </div>
