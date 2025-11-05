@@ -10,7 +10,7 @@ class Stok extends Model
     use HasFactory;
 
     protected $fillable = [
-        'obat_id', 'batch', 'tanggal_kadaluarsa', 'jumlah', 'harga_beli'
+        'obat_id', 'batch', 'tanggal_kadaluarsa', 'jumlah', 'harga_beli', 'minimum_stok'
     ];
 
     protected $casts = [
@@ -26,5 +26,21 @@ class Stok extends Model
     {
         return $this->hasMany(TransaksiObat::class);
     }
+
+    public function scopeMenipis($query)
+    {
+        return $query->whereColumn('jumlah', '<', 'minimum_stok');
+    }
+
+    public function scopeAkanKadaluarsa($query, $hari = 30)
+    {
+        return $query->whereBetween('tanggal_kadaluarsa', [now(), now()->addDays($hari)]);
+    }
+
+    public function scopeKadaluarsa($query)
+    {
+        return $query->where('tanggal_kadaluarsa', '<', now());
+    }
+
 }
 

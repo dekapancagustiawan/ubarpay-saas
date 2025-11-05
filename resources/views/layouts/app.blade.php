@@ -41,22 +41,26 @@
     <link rel="stylesheet" href="{{ url('assets/css/demo.min.css') }}"/>
     <link rel="stylesheet" href="{{ url('assets/css/custom.css') }}" type="text/css">
 
+    <script src="//unpkg.com/alpinejs" defer></script>
+
     @stack('module-styles')
 </head>
 
 <body class="antialiased">
     <!-- PERMISSION BAR -->
-    {{-- <div class="position-relative bg-warning w-100 py-3 text-center d-none" id="permissionBar">
+    <div class="position-relative bg-warning w-100 py-3 text-center d-none" id="permissionBar">
         <div class="container text-white">
             Izinkan mengirim notifikasi melalui aplikasi ini
             <a href="javascript:void(0)" class="btn btn-sm btn-success rounded-pill btnNotification">Berikan Izin</a>
         </div>
-    </div> --}}
+    </div>
     <!-- END PERMISSION BAR -->
     @php
         $name = Auth::user()->name;
         $words = explode(' ', $name);
         $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
+        $stokMenipisCount = \App\Models\Stok::menipis()->count();
+        $stokKadaluarsaCount = \App\Models\Stok::kadaluarsa()->count();
     @endphp
 
     <div class="wrapper">
@@ -74,7 +78,6 @@
                 <div class="navbar-nav flex-row d-lg-none">
                     <div class="nav-item dropdown d-none d-md-flex me-3">
                         <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
-                            <!-- Download SVG icon from http://tabler-icons.io/i/bell -->
                             <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
                             <span class="badge bg-red"></span>
                         </a>
@@ -91,12 +94,12 @@
                             <span class="avatar bg-primary text-white rounded-circle">{{ $initials }}</span>
                             <div class="d-none d-xl-block ps-2">
                                 <div>{{ Auth::user()->name }}</div>
-                                <div class="mt-1 small text-muted">Nama Group nya</div>
+                                <div class="mt-1 small text-muted">{{ Auth::user()->role->name }}</div>
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
                             <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a>
-                            <a href="{{ url('notification') }}" class="dropdown-item">Pemberitahuan</a>
+                            <a href="{{ route('monitoring.index') }}" class="dropdown-item">Pemberitahuan</a>
                             <div class="dropdown-divider"></div>
                             <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
                             <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
@@ -173,13 +176,34 @@
                     <div class="nav-item dropdown d-none d-md-flex me-3">
                         <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
                             <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
-                            {{-- {!! $notif['badge'] !!} --}}
+                            @if($stokMenipisCount + $stokKadaluarsaCount > 0)
+                                <span class="badge bg-red">{{ $stokMenipisCount + $stokKadaluarsaCount }}</span>
+                            @endif
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-card dropdown-notif">
                             <div class="card">
                                 <div class="card-body">
                                     <div class="divide-y">
-                                        {{-- {!! $notif['list'] !!} --}}
+                                        @if($stokMenipisCount + $stokKadaluarsaCount > 0)
+                                            @if ($stokMenipisCount > 0)
+                                                <div class="div-link" data-link="{{ route('monitoring.index') }}">
+                                                    <p class='m-0'>
+                                                        <small class='text-muted'>{{ date('d/m/Y H:i:s') }}</small><br>
+                                                        <strong>Stok obat menipis</strong>
+                                                    </p>
+                                                </div>
+                                            @endif
+                                            @if ($stokKadaluarsaCount > 0)
+                                                <div class="div-link" data-link="{{ route('monitoring.index') }}">
+                                                    <p class='m-0'>
+                                                        <small class='text-muted'>{{ date('d/m/Y H:i:s') }}</small><br>
+                                                        <strong>Stok obat kadaluarsa</strong>
+                                                    </p>
+                                                </div>
+                                            @endif
+                                        @else 
+                                            <div class="text-center text-muted"><small>Tidak ada pemberitahuan</small></div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -191,12 +215,12 @@
                             <span class="avatar bg-primary text-white rounded-circle">{{ $initials }}</span>
                             <div class="d-none d-xl-block ps-2">
                                 <div>{{ Auth::user()->name }}</div>
-                                <div class="mt-1 small text-muted">Nama Group</div>
+                                <div class="mt-1 small text-muted">{{ Auth::user()->role->name }}</div>
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
                             <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a>
-                            <a href="{{ url('notification') }}" class="dropdown-item">Pemberitahuan</a>
+                            <a href="{{ route('monitoring.index') }}" class="dropdown-item">Pemberitahuan</a>
                             <div class="dropdown-divider"></div>
                             <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
                             <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>

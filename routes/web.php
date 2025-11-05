@@ -5,6 +5,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriObatController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\StokController;
@@ -49,5 +50,7 @@ Route::middleware('auth', 'check.role')->group(function () {
 
     Route::post('transaksi-obat/keluar', [StokController::class, 'storeKeluar'])->name('transaksi-obat.store');
     Route::get('transaksi-obat/cetak', [StokController::class, 'cetak'])->name('transaksi-obat.cetak');
+
+    Route::get('monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
 
 });
