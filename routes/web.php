@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriObatController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\ObatController;
@@ -52,5 +53,17 @@ Route::middleware('auth', 'check.role')->group(function () {
     Route::get('transaksi-obat/cetak', [StokController::class, 'cetak'])->name('transaksi-obat.cetak');
 
     Route::get('monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
+
+    Route::get('/laporan/penjualan', [LaporanController::class, 'penjualan'])->name('laporan.penjualan');
+    Route::get('/laporan/penjualan/export-pdf', [LaporanController::class, 'exportPdf'])->name('laporan.penjualan.pdf');
+    Route::get('/laporan/penjualan/export-excel', [LaporanController::class, 'exportExcel'])->name('laporan.penjualan.excel');
+
+    Route::get('/laporan/pembelian', [LaporanController::class, 'pembelian'])->name('laporan.pembelian');
+    Route::get('/laporan/pembelian/export-pdf', [LaporanController::class, 'exportPembelianPdf'])->name('laporan.pembelian.pdf');
+    Route::get('/laporan/pembelian/export-excel', [LaporanController::class, 'exportPembelianExcel'])->name('laporan.pembelian.excel');
+
+    Route::get('/laporan/stok', [LaporanController::class, 'stok'])->name('laporan.stok');
+    Route::get('/laporan/stok/export-pdf', [LaporanController::class, 'exportStokPdf'])->name('laporan.stok.pdf');
+    Route::get('/laporan/stok/export-excel', [LaporanController::class, 'exportStokExcel'])->name('laporan.stok.excel');
 
 });

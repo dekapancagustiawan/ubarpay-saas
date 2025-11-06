@@ -42,5 +42,10 @@ class Stok extends Model
         return $query->where('tanggal_kadaluarsa', '<', now());
     }
 
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+
 }
 
