@@ -9,6 +9,7 @@ use PDF;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\LaporanPenjualanExport;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class LaporanController extends Controller
 {
@@ -122,6 +123,55 @@ class LaporanController extends Controller
     public function exportStokExcel()
     {
         return Excel::download(new \App\Exports\LaporanStokExport, 'Laporan_Stok_Kadaluarsa.xlsx');
+    }
+
+    public function laporanLabaRugi(Request $request)
+    {
+        $dari = $request->input('dari', now()->startOfMonth()->toDateString());
+        $sampai = $request->input('sampai', now()->endOfMonth()->toDateString());
+        $menus = Auth::user()->role->menus
+            ->where('parent_id', null)
+            ->where('is_active', true)
+            ->sortBy('order');
+
+        // Total penjualan
+        $totalPenjualan = \App\Models\TransaksiObat::where('tipe', 'keluar')
+            ->whereBetween('created_at', [$dari, $sampai])
+            ->sum('total_harga');
+
+        // Total pembelian (pakai stok masuk)
+        // $totalPembelian = \App\Models\Stok::whereBetween('created_at', [$dari, $sampai])
+        //     ->sum(DB::raw('jumlah * harga_beli')); // pastikan ada kolom harga_beli
+        $totalPembelian = \App\Models\TransaksiObat::where('tipe', 'masuk')
+            ->whereBetween('created_at', [$dari, $sampai])
+            ->sum('total_harga');
+        
+        // dd($totalPenjualan, $totalPembelian);
+
+        $labaBersih = $totalPenjualan - $totalPembelian;
+
+        return view('laporan.laba_rugi', compact('dari', 'menus', 'sampai', 'totalPenjualan', 'totalPembelian', 'labaBersih'));
+    }
+
+    public function exportLabaRugiPDF(Request $request)
+    {
+        $dari = $request->input('dari', now()->startOfMonth()->toDateString());
+        $sampai = $request->input('sampai', now()->endOfMonth()->toDateString());
+
+        $totalPenjualan = \App\Models\TransaksiObat::where('tipe', 'keluar')
+            ->whereBetween('created_at', [$dari, $sampai])
+            ->sum('total_harga');
+
+        $totalPembelian = \App\Models\Stok::whereBetween('tgl_masuk', [$dari, $sampai])
+            ->sum(DB::raw('jumlah * harga_beli'));
+
+        $labaBersih = $totalPenjualan - $totalPembelian;
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('laporan.pdf.laba_rugi', compact(
+            'dari', 'sampai', 'totalPenjualan', 'totalPembelian', 'labaBersih'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('laporan-laba-rugi-'.$dari.'-'.$sampai.'.pdf');
     }
 
 

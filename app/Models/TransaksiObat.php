@@ -10,8 +10,13 @@ class TransaksiObat extends Model
     use HasFactory;
 
     protected $fillable = [
-        'obat_id', 'stok_id', 'tipe', 'jumlah', 'keterangan', 'user_id', 'harga_satuan', 'total_harga'
+        'obat_id', 'stok_id', 'tipe', 'jumlah', 'keterangan', 'user_id', 'harga_satuan', 'total_harga', 'customer_id', 'metode_pembayaran_id', 'no_kartu'
     ];
+
+    public function metodePembayaran()
+    {
+        return $this->belongsTo(MetodePembayaran::class, 'metode_pembayaran_id');
+    }
 
     public function customer()
     {

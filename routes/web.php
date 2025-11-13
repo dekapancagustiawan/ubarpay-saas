@@ -66,4 +66,7 @@ Route::middleware('auth', 'check.role')->group(function () {
     Route::get('/laporan/stok/export-pdf', [LaporanController::class, 'exportStokPdf'])->name('laporan.stok.pdf');
     Route::get('/laporan/stok/export-excel', [LaporanController::class, 'exportStokExcel'])->name('laporan.stok.excel');
 
+    Route::get('/laporan/laba-rugi', [LaporanController::class, 'laporanLabaRugi'])->name('laporan.laba_rugi');
+    Route::get('/laporan/laba-rugi/pdf', [LaporanController::class, 'exportLabaRugiPDF'])->name('laporan.laba_rugi.pdf');
+
 });

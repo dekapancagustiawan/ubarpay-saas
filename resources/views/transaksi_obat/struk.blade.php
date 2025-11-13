@@ -25,7 +25,7 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>#</th><th>Nama Obat</th><th>Jumlah</th><th>Harga Satuan</th><th>Subtotal</th>
+                    <th>#</th><th>Nama Obat</th><th>Jumlah</th><th>Meotde Pembayaran</th><th>Harga Satuan</th><th>Subtotal</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,12 +34,13 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $t->obat->nama }}</td>
                     <td>{{ $t->jumlah }}</td>
+                    <td>{{ $t->metodePembayaran->nama }}</td>
                     <td class="right">Rp {{ number_format($t->harga_satuan, 0, ',', '.') }}</td>
                     <td class="right">Rp {{ number_format($t->total_harga, 0, ',', '.') }}</td>
                 </tr>
                 @endforeach
                 <tr>
-                    <td colspan="4" class="right"><strong>Total</strong></td>
+                    <td colspan="5" class="right"><strong>Total</strong></td>
                     <td class="right"><strong>Rp {{ number_format($total, 0, ',', '.') }}</strong></td>
                 </tr>
             </tbody>

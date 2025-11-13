@@ -40,6 +40,7 @@
                             <th>Kode</th>
                             <th>Nama</th>
                             <th>Jenis</th>
+                            <th>Harga</th>
                             <th>Supplier</th>
                             <th>Aksi</th>
                         </tr>
@@ -50,6 +51,7 @@
                             <td>{{ $obat->kode }}</td>
                             <td>{{ $obat->nama }}</td>
                             <td>{{ $obat->jenis }}</td>
+                            <td>{{ $obat->harga }}</td>
                             <td>{{ $obat->supplier->nama ?? '-' }}</td>
                             <td>
                                 <a href="{{ route('obat.edit', $obat) }}" class="btn btn-warning p-2">
