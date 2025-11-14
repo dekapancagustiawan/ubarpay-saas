@@ -5,7 +5,7 @@
           <div class="container hero py-4 position-relative">
               <div class="row">
                   <div class="col-md-5 py-md-5 text-center text-md-start mb-3">
-                      <h1 class="mt-md-3 mb-3 display-5 font-weight-bold" style="color: #00bf63;">Plusplus Pharmacy</h1>
+                      <h1 class="mt-md-3 mb-3 display-5 font-weight-bold" style="color: #00bf63;">UberPay</h1>
                       <p class="lh-lg" style="font-size: large;">Kelola Apotek Jadi Mudah,Pelayanan Apotek Maksimal, Bisnis Apotek Makin Tumbuh.</p>
                       <a href="{{ route('login') }}" title="" class="btn btn-primary mt-3 py-md-3 px-md-4 rounded-pill">
                           Mulai Sekarang
@@ -56,7 +56,7 @@
                         <div class="card-body text-center py-4 px-4">
                             <img src="{{ url('assets/img/service/ticket.svg') }}" alt="" class="w-50 mb-2">
                             <h3>Tim Support Handal Selalu Siap Mambantu</h3>
-                            <p class="text-muted">Plusplus Pharmacy adalah mitra bisnis Anda. Hubungi kami kapanpun Anda merasa kesulitan. Membuatnya mudah adalah keahlian kami.</p>
+                            <p class="text-muted">UberPay adalah mitra bisnis Anda. Hubungi kami kapanpun Anda merasa kesulitan. Membuatnya mudah adalah keahlian kami.</p>
                         </div>
                     </div>
                 </div>
@@ -70,8 +70,8 @@
                 <div class="card-body p-0">
                     <div class="row">
                         <div class="col-md-7 p-5">
-                            <h2 class="mb-3 display-6 font-weight-bold text-white">Unduh Aplikasi Plusplus Pharmacy</h2>
-                            <p class="text-white">Aplikasi Plusplus Pharmacy tersedia untuk perangkat Android dan iOS, dirancang untuk memudahkan kelola/monitor bisnismu di bidang kesehatan dalam satu genggaman.</p>
+                            <h2 class="mb-3 display-6 font-weight-bold text-white">Unduh Aplikasi UberPay</h2>
+                            <p class="text-white">Aplikasi UberPay tersedia untuk perangkat Android dan iOS, dirancang untuk memudahkan kelola/monitor bisnismu di bidang kesehatan dalam satu genggaman.</p>
                             <p class="text-white">Unduh aplikasinya sekarang dengan menekan tombol di bawah ini.</p>
                             <a href="">
                                 <img src="{{ url('assets/img/web-gplay.png') }}" alt="" style="height: 60px;">
@@ -103,7 +103,7 @@
                     <h4>Informasi Kontak </h4>
                     <p>
                         Telpon : (022) 6667777 / (022) 6667777 <br>
-                        Email : admin@plusplusphamarcy.com
+                        Email : admin@UberPay.com
                     </p>
                 </div>
                 <div class="col-md-4">
@@ -116,7 +116,7 @@
                             </a>
                             <a class="nav-link active" href="#">
                                 <i data-feather="chevron-right" width="16" height="16" class="me-2"></i> 
-                                Plusplus Phamarcy
+                                UberPay
                             </a>
                             <a class="nav-link active" href="#">
                                 <i data-feather="chevron-right" width="16" height="16" class="me-2"></i> 

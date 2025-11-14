@@ -20,7 +20,7 @@
     </title>
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ url('assets/img/brand/silatik-favicon.png') }}" type="image/png">
+    <link rel="icon" href="{{ url('assets/img/brand/apotek-favicon.png') }}" type="image/png">
 
     <!-- Icons -->
     <script src="https://unpkg.com/feather-icons"></script>
@@ -72,7 +72,7 @@
                 </button>
                 <h1 class="navbar-brand navbar-brand-autodark">
                     <a href="#">
-                        <img src="{{ url('assets/img/brand/silatik-web-text-white.png') }}" height="40" alt="UberPay" class="navbar-brand-image">
+                        <img src="{{ url('assets/img/brand/apotek.png') }}" height="40" alt="UberPay" class="navbar-brand-image">
                     </a>
                 </h1>
                 <div class="navbar-nav flex-row d-lg-none">
@@ -98,10 +98,10 @@
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-                            <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a>
+                            {{-- <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a> --}}
                             <a href="{{ route('monitoring.index') }}" class="dropdown-item">Pemberitahuan</a>
                             <div class="dropdown-divider"></div>
-                            <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
+                            {{-- <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a> --}}
                             <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
                         </div>
                     </div>
@@ -219,10 +219,10 @@
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-                            <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a>
+                            {{-- <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a> --}}
                             <a href="{{ route('monitoring.index') }}" class="dropdown-item">Pemberitahuan</a>
                             <div class="dropdown-divider"></div>
-                            <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
+                            {{-- <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a> --}}
                             <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
                         </div>
                     </div>

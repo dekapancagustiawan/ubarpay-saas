@@ -24,17 +24,28 @@
 
             <div class="mb-3">
                 <label>Alamat</label>
-                <input type="text" name="alamat" value="{{ old('alamat', $supplier->alamat) }}" class="form-control">
+                <input type="text" name="alamat" value="{{ old('alamat', $supplier->alamat) }}" 
+                    class="form-control @error('alamat') is-invalid @enderror">
+                @error('alamat') 
+                    <div class="invalid-feedback">{{ $message }}</div> 
+                @enderror
             </div>
 
             <div class="mb-3">
                 <label>Telepon</label>
-                <input type="text" name="telepon" value="{{ old('telepon', $supplier->telepon) }}" class="form-control">
+                <input type="text" name="telepon" value="{{ old('telepon', $supplier->telepon) }}" 
+                    class="form-control @error('telepon') is-invalid @enderror">
+                @error('telepon') 
+                    <div class="invalid-feedback">{{ $message }}</div> 
+                @enderror
             </div>
 
             <div class="mb-3">
                 <label>Email</label>
-                <textarea name="email" class="form-control">{{ old('email', $supplier->email) }}</textarea>
+                <input type="email" name="email" value="{{ old('email', $supplier->email) }}" class="form-control @error('email') is-invalid @enderror">
+                @error('email') 
+                    <div class="invalid-feedback">{{ $message }}</div> 
+                @enderror
             </div>
 
             <div class="mb-3">

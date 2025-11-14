@@ -70,6 +70,11 @@
                 </select>
             </div>
 
+            <div class="col-md-12 mb 3">
+                    <label>Deskripsi <span class="text-danger">*</span></label>
+                    <textarea class="form-control" name="deskripsi" id="deskripsi" cols="30" rows="10">{{ old('deskripsi', $obat->deskripsi) }}</textarea>
+                </div>
+
             <div class="col-md-12 mb-3">
                 <label>Status</label><br>
                 <label><input type="checkbox" name="is_active" value="1" {{ old('is_active', $obat->is_active) ? 'checked' : '' }}> Aktif</label>

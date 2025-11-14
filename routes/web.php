@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
@@ -31,10 +32,10 @@ Route::get('/', function () {
 
 // Auth manual
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->name('masuk.aplikasi');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware('auth', 'check.role')->group(function () {
+Route::middleware('auth', 'check.role', 'activity')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('roles', RoleController::class);
     Route::resource('menus', MenuController::class);
@@ -68,5 +69,7 @@ Route::middleware('auth', 'check.role')->group(function () {
 
     Route::get('/laporan/laba-rugi', [LaporanController::class, 'laporanLabaRugi'])->name('laporan.laba_rugi');
     Route::get('/laporan/laba-rugi/pdf', [LaporanController::class, 'exportLabaRugiPDF'])->name('laporan.laba_rugi.pdf');
+
+    Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
 
 });

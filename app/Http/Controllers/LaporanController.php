@@ -162,8 +162,11 @@ class LaporanController extends Controller
             ->whereBetween('created_at', [$dari, $sampai])
             ->sum('total_harga');
 
-        $totalPembelian = \App\Models\Stok::whereBetween('tgl_masuk', [$dari, $sampai])
-            ->sum(DB::raw('jumlah * harga_beli'));
+        // $totalPembelian = \App\Models\Stok::whereBetween('created_at', [$dari, $sampai])
+        //     ->sum(DB::raw('jumlah * harga_beli'));
+        $totalPembelian = \App\Models\TransaksiObat::where('tipe', 'masuk')
+            ->whereBetween('created_at', [$dari, $sampai])
+            ->sum('total_harga');
 
         $labaBersih = $totalPenjualan - $totalPembelian;
 

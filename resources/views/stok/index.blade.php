@@ -31,7 +31,7 @@
             <h4>📦 Kartu Stok Obat</h4>
             <div>
                 <a href="{{ route('stok.masuk') }}" class="btn btn-success btn-sm">+ Stok Masuk</a>
-                <a href="{{ route('stok.keluar') }}" class="btn btn-danger btn-sm">- Stok Keluar</a>
+                {{-- <a href="{{ route('stok.keluar') }}" class="btn btn-danger btn-sm">- Stok Keluar</a> --}}
             </div>
         </div>
 

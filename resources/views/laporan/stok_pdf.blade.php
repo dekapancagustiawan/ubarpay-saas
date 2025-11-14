@@ -12,14 +12,14 @@
         </style>
     </head>
     <body>
-        <h3>Laporan Stok Obat</h3>
+        <h3>Laporan Stok Produk</h3>
         <p>Tanggal: {{ now()->format('d M Y') }}</p>
 
         <table>
             <thead>
                 <tr>
                     <th>No</th>
-                    <th>Nama Obat</th>
+                    <th>Nama Produk</th>
                     <th>Batch</th>
                     <th>Jumlah</th>
                     <th>Kadaluarsa</th>

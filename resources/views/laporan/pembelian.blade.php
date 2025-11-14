@@ -56,7 +56,7 @@
                     <thead>
                         <tr class="table-primary">
                             <th>Tanggal</th>
-                            <th>Obat</th>
+                            <th>Produk</th>
                             <th>Supplier</th>
                             <th>Jumlah</th>
                             <th>Harga Beli</th>

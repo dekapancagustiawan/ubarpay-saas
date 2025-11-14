@@ -33,7 +33,18 @@ class SupplierController extends Controller
     {
         $request->validate([
             'nama' => 'required|string|max:255',
+            'telepon' => 'required|regex:/^[0-9+\-\s]+$/',
+            'alamat' => 'required',
+            'email' => 'required|email',
+        ], [
+            'nama.required' => 'Nama tidak boleh kosong.',
+            'telepon.required' => 'No telepon wajib diisi.',
+            'telepon.regex' => 'No telepon harus angka.',
+            'alamat.required' => 'Alamat tidak boleh kosong',
+            'email.required' => 'Email tidak boleh kosong',
+            'email.email' => 'Format email tidak valid (harus ada @ dan domain).',
         ]);
+
 
         Supplier::create([
             'nama' => $request->nama,
@@ -59,6 +70,16 @@ class SupplierController extends Controller
     {
         $request->validate([
             'nama' => 'required|string|max:255',
+            'telepon' => 'required|regex:/^[0-9+\-\s]+$/',
+            'alamat' => 'required',
+            'email' => 'required|email',
+        ], [
+            'nama.required' => 'Nama tidak boleh kosong.',
+            'telepon.required' => 'No telepon wajib diisi.',
+            'telepon.regex' => 'No telepon harus angka.',
+            'alamat.required' => 'Alamat tidak boleh kosong',
+            'email.required' => 'Email tidak boleh kosong',
+            'email.email' => 'Format email tidak valid (harus ada @ dan domain).',
         ]);
 
         $supplier->update([

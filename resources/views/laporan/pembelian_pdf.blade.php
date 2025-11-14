@@ -12,7 +12,7 @@
         </style>
     </head>
     <body>
-        <h3>Laporan Pembelian Obat</h3>
+        <h3>Laporan Pembelian Produk</h3>
         <p>Periode: {{ $dari }} s/d {{ $sampai }}</p>
 
         <table>
@@ -20,7 +20,7 @@
                 <tr>
                     <th>No</th>
                     <th>Tanggal</th>
-                    <th>Obat</th>
+                    <th>Produk</th>
                     <th>Supplier</th>
                     <th>Jumlah</th>
                     <th>Harga Beli</th>

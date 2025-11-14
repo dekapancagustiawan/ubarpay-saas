@@ -37,6 +37,6 @@ class LaporanPembelianExport implements FromCollection, WithHeadings
 
     public function headings(): array
     {
-        return ['Tanggal', 'Obat', 'Supplier', 'Jumlah', 'Harga Beli', 'Total'];
+        return ['Tanggal', 'Produk', 'Supplier', 'Jumlah', 'Harga Beli', 'Total'];
     }
 }

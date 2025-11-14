@@ -35,7 +35,7 @@
                 <div class="col-md-3 mb-3">
                     <div class="card shadow-sm">
                         <div class="card-body">
-                            <h5>Total Obat</h5>
+                            <h5>Total Item</h5>
                             <h3>{{ $totalObat }}</h3>
                         </div>
                     </div>

@@ -37,22 +37,22 @@
                 <table class="table table-striped table-bordered nowrap" id="datatable" style="width:100%">
                     <thead>
                         <tr>
-                            <th>Kode</th>
-                            <th>Nama</th>
-                            <th>Jenis</th>
+                            <th>Produk</th>
+                            {{-- <th>Kategori</th> --}}
                             <th>Harga</th>
                             <th>Supplier</th>
+                            <th>Deskripsi</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($obats as $obat)
                         <tr class="{{ $obat->stok < $obat->min_stok ? 'table-warning' : '' }}">
-                            <td>{{ $obat->kode }}</td>
-                            <td>{{ $obat->nama }}</td>
-                            <td>{{ $obat->jenis }}</td>
-                            <td>{{ $obat->harga }}</td>
+                            <td>{{ $obat->kode.' - '.$obat->nama }}<br><p class="text-muted">{{ $obat->kategori->nama }}<br>{{ $obat->jenis }}</p></td>
+                            {{-- <td>{{ $obat->kategori->nama }}</td> --}}
+                            <td>Rp {{ number_format($obat->harga, 0, ',', '.') }}</td>
                             <td>{{ $obat->supplier->nama ?? '-' }}</td>
+                            <td>{{ $obat->deskripsi }}</td>
                             <td>
                                 <a href="{{ route('obat.edit', $obat) }}" class="btn btn-warning p-2">
                                     <i data-feather="edit-3" width="16" height="16" class=""></i>

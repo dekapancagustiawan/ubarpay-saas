@@ -23,6 +23,6 @@ class LaporanStokExport implements FromCollection, WithHeadings
 
     public function headings(): array
     {
-        return ['Kode Obat', 'Nama Obat', 'Batch', 'Jumlah', 'Kadaluarsa'];
+        return ['Kode Obat', 'Nama Produk', 'Batch', 'Jumlah', 'Kadaluarsa'];
     }
 }

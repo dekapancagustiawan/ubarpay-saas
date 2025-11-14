@@ -10,7 +10,7 @@ class Obat extends Model
     use HasFactory;
 
     protected $fillable = [
-        'kategori_id', 'kode', 'nama', 'jenis', 'dosis', 'harga', 'supplier_id'
+        'kategori_id', 'kode', 'nama', 'jenis', 'dosis', 'harga', 'supplier_id', 'deskripsi'
     ];
 
     public function kategori()

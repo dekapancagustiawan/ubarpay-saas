@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\ActivityLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -38,6 +39,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            ActivityLogger::log("Login aplikasi", $request);
             return redirect()->intended('/dashboard');
         }
 
@@ -48,6 +50,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        ActivityLogger::log("Keluar aplikasi", $request);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

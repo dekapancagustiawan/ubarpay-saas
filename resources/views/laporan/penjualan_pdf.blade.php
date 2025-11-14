@@ -17,7 +17,7 @@
         <thead>
             <tr>
                 <th>Tanggal</th>
-                <th>Obat</th>
+                <th>Produk</th>
                 <th>Customer</th>
                 <th>Jumlah</th>
                 <th>Harga Satuan</th>

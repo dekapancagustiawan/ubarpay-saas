@@ -42,7 +42,7 @@
                     <thead>
                         <tr class="table-primary">
                             <th>Kode</th>
-                            <th>Nama Obat</th>
+                            <th>Nama Produk</th>
                             <th>Batch</th>
                             <th>Jumlah</th>
                             <th>Kadaluarsa</th>

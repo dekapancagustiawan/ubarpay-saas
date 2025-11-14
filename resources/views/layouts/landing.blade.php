@@ -5,12 +5,12 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="plusplus pharmacy">
+    <meta name="description" content="UberPay">
     <meta name="author" content="Mohamad Reza Aditya Putra">
-    <meta name="keywords" content="Apotek, Digital, Pharmacy">
+    <meta name="keywords" content="Apotek, Digital, UberPay">
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <title>Plusplus Pharmacy</title>
+    <title>UberPay</title>
 
     {{-- Bootstrap 5 --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -89,7 +89,7 @@
     <footer class="py-4" id="footer-main">
         <div class="container">
             <div class="text-center">
-                <p><small>&copy; 2025. Plusplus Pharmacy<br> Empowering Developers to Control Access Smarter.</small></p>
+                <p><small>&copy; 2025. UberPay<br> Kelola Apotek Jadi Mudah,Pelayanan Apotek Maksimal, Bisnis Apotek Makin Tumbuh.</small></p>
             </div>
         </div>
     </footer>

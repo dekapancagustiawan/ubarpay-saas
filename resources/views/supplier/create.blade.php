@@ -9,13 +9,6 @@
     <div class="card-body">
         <form action="{{ route('supplier.store') }}" method="POST">
             @csrf
-
-            {{-- <div class="mb-3">
-                <label>Kode Supplier <span class="text-danger">*</span></label>
-                <input type="text" name="kode" value="{{ old('kode') }}" class="form-control @error('kode') is-invalid @enderror">
-                @error('kode') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div> --}}
-
             <div class="mb-3">
                 <label>Nama Supplier <span class="text-danger">*</span></label>
                 <input type="text" name="nama" value="{{ old('nama') }}" class="form-control @error('nama') is-invalid @enderror">
@@ -24,18 +17,31 @@
 
             <div class="mb-3">
                 <label>Alamat</label>
-                <input type="text" name="alamat" value="{{ old('alamat') }}" class="form-control">
+                <input type="text" name="alamat" value="{{ old('alamat') }}" 
+                    class="form-control @error('alamat') is-invalid @enderror">
+                @error('alamat') 
+                    <div class="invalid-feedback">{{ $message }}</div> 
+                @enderror
             </div>
 
             <div class="mb-3">
-                <label>Telepon</label>
-                <input type="text" name="telepon" value="{{ old('telepon') }}" class="form-control">
+                <label>Telepon <span class="text-danger">*</span></label>
+                <input type="text" name="telepon" value="{{ old('telepon') }}" 
+                    class="form-control @error('telepon') is-invalid @enderror">
+                @error('telepon') 
+                    <div class="invalid-feedback">{{ $message }}</div> 
+                @enderror
             </div>
 
             <div class="mb-3">
                 <label>Email</label>
-                <textarea name="email" class="form-control">{{ old('email') }}</textarea>
+                <input type="email" name="email" value="{{ old('email') }}" 
+                    class="form-control @error('email') is-invalid @enderror">
+                @error('email') 
+                    <div class="invalid-feedback">{{ $message }}</div> 
+                @enderror
             </div>
+
 
             <div class="mb-3">
                 <label><input type="checkbox" name="is_active" value="1" checked> Aktif</label>

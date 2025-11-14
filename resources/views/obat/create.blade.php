@@ -91,6 +91,11 @@
                     <input type="date" name="kadaluarsa" value="{{ old('kadaluarsa') }}" class="form-control">
                 </div> --}}
 
+                <div class="col-md-12 mb 3">
+                    <label>Deskripsi <span class="text-danger">*</span></label>
+                    <textarea class="form-control" name="deskripsi" id="deskripsi" cols="30" rows="10">{{ old('deskripsi') }}</textarea>
+                </div>
+
                 <div class="col-md-12 mb-3">
                     <label>Status</label><br>
                     <label><input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}> Aktif</label>

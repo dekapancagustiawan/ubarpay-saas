@@ -15,7 +15,7 @@ class ObatController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Obat::with('supplier');
+        $query = Obat::with(['supplier', 'kategori']);
         $menus = Auth::user()->role->menus
             ->where('parent_id', null)
             ->where('is_active', true)
@@ -59,7 +59,8 @@ class ObatController extends Controller
             'supplier_id' => $request->supplier_id,
             'kategori_id' => $request->kategori_id,
             'jenis' => $request->jenis,
-            'dosis' => $request->dosis
+            'dosis' => $request->dosis,
+            'deskripsi' => $request->deskripsi
         ]);
 
         return redirect()->route('obat.index')->with('success', 'Obat berhasil ditambahkan.');
@@ -101,7 +102,8 @@ class ObatController extends Controller
         $obat->update($validated + [
             'supplier_id' => $request->supplier_id,
             'jenis' => $request->jenis,
-            'dosis' => $request->dosis
+            'dosis' => $request->dosis,
+            'deskripsi' => $request->deskripsi
         ]);
 
         return redirect()->route('obat.index')->with('success', 'Data obat berhasil diperbarui.');
