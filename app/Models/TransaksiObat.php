@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class TransaksiObat extends Model
 {
@@ -36,5 +38,97 @@ class TransaksiObat extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public static function getGrafikPenjualanHarian($tanggalMulai, $tanggalSelesai)
+    {
+        try {
+            return TransaksiObat::select(
+                    DB::raw('DATE(created_at) as tanggal'),
+                    DB::raw('SUM(total_harga) as total')
+                )
+                ->where('tipe', 'keluar')
+                ->whereBetween('created_at', [$tanggalMulai, $tanggalSelesai])
+                ->groupBy('tanggal')
+                ->orderBy('tanggal', 'ASC')
+                ->get();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
+
+    public static function getGrafikPembelianHarian($tanggalMulai, $tanggalSelesai)
+    {
+        try {
+            return TransaksiObat::select(
+                    DB::raw('DATE(created_at) as tanggal'),
+                    DB::raw('SUM(total_harga) as total')
+                )
+                ->where('tipe', 'masuk')  // PEMBELIAN
+                ->whereBetween('created_at', [$tanggalMulai, $tanggalSelesai])
+                ->groupBy('tanggal')
+                ->orderBy('tanggal', 'ASC')
+                ->get();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
+
+    public static function getHarian($tanggalMulai, $tanggalSelesai)
+    {
+        try {
+            return DB::table('transaksi_obats as t')
+                ->join('stoks as o', 'o.id', '=', 't.stok_id')
+                ->select(
+                    DB::raw('DATE(t.created_at) as tanggal'),
+                    DB::raw('SUM((t.harga_satuan - o.harga_beli) * t.jumlah) as total')
+                )
+                ->where('t.tipe', 'keluar')
+                ->whereBetween(DB::raw('DATE(t.created_at)'), [$tanggalMulai, $tanggalSelesai])
+                ->groupBy('tanggal')
+                ->orderBy('tanggal', 'ASC')
+                ->get();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
+
+    public static function getBulanan()
+    {
+        try {
+            return DB::table('transaksi_obats as t')
+            ->join('stoks as o', 'o.id', '=', 't.stok_id')
+            ->select(
+                DB::raw("TO_CHAR(t.created_at, 'YYYY-MM') as bulan"),
+                DB::raw('SUM((t.harga_satuan - o.harga_beli) * t.jumlah) as total')
+            )
+            ->where('t.tipe', 'keluar')
+            ->where('t.created_at', '>=', Carbon::now()->subMonths(12))
+            ->groupBy('bulan')
+            ->orderBy('bulan', 'ASC')
+            ->get();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
+
+    public static function getPerObat()
+    {
+        try {
+            return DB::table('transaksi_obats as t')
+            ->join('stoks as o', 'o.id', '=', 't.stok_id')
+            ->join('obats', 'obats.id', '=', 't.obat_id')
+            ->select(
+                'obats.nama as obat',
+                DB::raw('SUM((t.harga_satuan - o.harga_beli) * t.jumlah) as total')
+            )
+            ->where('t.tipe', 'keluar')
+            ->groupBy('obats.nama')
+            ->orderBy('total', 'DESC')
+            ->limit(10)
+            ->get();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
     }
 }
