@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="UberPay">
-    <meta name="author" content="UberPay">
-    <meta name="keywords" content="uberpay, erp, apotek">
+    <meta name="description" content="UbarPay">
+    <meta name="author" content="UbarPay">
+    <meta name="keywords" content="ubarpay, erp, apotek">
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -16,7 +16,7 @@
         @if(View::hasSection('title'))
             @yield('title') -
         @endif
-        UberPay
+        UbarPay
     </title>
 
     <!-- Favicon -->
@@ -72,7 +72,7 @@
                 </button>
                 <h1 class="navbar-brand navbar-brand-autodark">
                     <a href="#">
-                        <img src="{{ url('assets/img/brand/apotek.png') }}" height="40" alt="UberPay" class="navbar-brand-image">
+                        <img src="{{ url('assets/img/brand/apotek.png') }}" height="40" alt="UbarPay" class="navbar-brand-image">
                     </a>
                 </h1>
                 <div class="navbar-nav flex-row d-lg-none">
@@ -259,7 +259,7 @@
                         <div class="col-12 col-lg-auto mt-3 mt-lg-0">
                             <ul class="list-inline list-inline-dots mb-0">
                                 <li class="list-inline-item">
-                                    &copy; 2025. Uberpay
+                                    &copy; 2025. Ubarpay
                                 </li>
                                 <li class="list-inline-item">
                                     IFIA

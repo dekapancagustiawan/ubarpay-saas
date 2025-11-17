@@ -4,7 +4,7 @@
     <div class="col">
         <!-- Page pre-title -->
         <div class="page-pretitle">
-            UberPay
+            UbarPay
         </div>
         <h2 class="page-title">
             Dashboard
