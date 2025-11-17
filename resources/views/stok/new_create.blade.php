@@ -31,11 +31,11 @@
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">💊 Pilih Obat</h5>
-                    <input type="text" class="form-control form-control-sm w-50" placeholder="Cari obat..." x-model="searchQuery">
+                    <input type="text" class="form-control form-control-sm w-50 text-dark" placeholder="Cari obat..." x-model="searchQuery" @input="currentPage = 1">
                 </div>
 
                 <div class="card-body p-0" style="max-height: 500px; overflow-y: auto;">
-                    <template x-for="obat in filteredObats" :key="obat.stok_id">
+                    <template x-for="obat in paginatedObats" :key="obat.stok_id">
                         <div class="border-bottom d-flex justify-content-between align-items-center px-3 py-2"
                              :class="{'bg-light text-muted': obat.stok <= 0}">
                             <div>
@@ -55,6 +55,25 @@
                             </button>
                         </div>
                     </template>
+                    <div class="d-flex justify-content-between align-items-center p-2">
+                        <button class="btn btn-sm btn-secondary"
+                                @click="currentPage = Math.max(1, currentPage - 1)"
+                                :disabled="currentPage === 1">
+                            ‹ Sebelumnya
+                        </button>
+
+                        <span class="mx-2">Halaman 
+                            <span x-text="currentPage"></span> / 
+                            <span x-text="totalPages"></span>
+                        </span>
+
+                        <button class="btn btn-sm btn-secondary"
+                                @click="currentPage = Math.min(totalPages, currentPage + 1)"
+                                :disabled="currentPage === totalPages">
+                            Berikutnya ›
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -175,11 +194,23 @@ function posApp() {
         metodePembayaran: '',
         noKartu: '',
         debitId: {{ $metodePembayaran->where('nama', 'Debit')->first()->id ?? 'null' }},
+        currentPage: 1,
+        itemsPerPage: 5,
 
         get filteredObats() {
             return this.allObats.filter(o =>
                 o.nama.toLowerCase().includes(this.searchQuery.toLowerCase())
             );
+        },
+
+        get totalPages() {
+            if (this.filteredObats.length === 0) return 1;
+            return Math.ceil(this.filteredObats.length / this.itemsPerPage);
+        },
+
+        get paginatedObats() {
+            const start = (this.currentPage - 1) * this.itemsPerPage;
+            return this.filteredObats.slice(start, start + this.itemsPerPage);
         },
 
         addItem(obat) {
