@@ -23,13 +23,23 @@ class LaporanController extends Controller
         $dari = $request->get('dari', Carbon::today()->format('Y-m-01'));
         $sampai = $request->get('sampai', Carbon::today()->format('Y-m-d'));
 
-        $transaksi = TransaksiObat::with(['obat', 'customer'])
+        // $transaksi = TransaksiObat::with(['obat', 'customer'])
+        //     ->where('tipe', 'keluar')
+        //     ->whereBetween('created_at', [$dari, Carbon::parse($sampai)->endOfDay()])
+        //     ->orderBy('created_at', 'DESC')
+        //     ->get();
+
+        $transaksi = TransaksiObat::with(['obat', 'customer', 'metodePembayaran'])
             ->where('tipe', 'keluar')
             ->whereBetween('created_at', [$dari, Carbon::parse($sampai)->endOfDay()])
-            ->orderBy('created_at', 'DESC')
-            ->get();
+            ->orderBy('created_at')
+            ->get()
+            ->groupBy(function ($item) {
+                return $item->user_id . '|' . $item->created_at->format('Y-m-d H:i:s');
+            });
 
-        $total = $transaksi->sum('total_harga');
+        // $total = $transaksi->sum('total_harga');
+        $total = $transaksi->flatten()->sum('total_harga');
 
         return view('laporan.penjualan', compact('menus', 'transaksi', 'dari', 'sampai', 'total'));
     }
@@ -39,11 +49,19 @@ class LaporanController extends Controller
         $dari = $request->get('dari');
         $sampai = $request->get('sampai');
 
-        $transaksi = TransaksiObat::with(['obat', 'customer'])
+        // $transaksi = TransaksiObat::with(['obat', 'customer'])
+        //     ->where('tipe', 'keluar')
+        //     ->whereBetween('created_at', [$dari, Carbon::parse($sampai)->endOfDay()])
+        //     ->orderBy('created_at', 'DESC')
+        //     ->get();
+        $transaksi = TransaksiObat::with(['obat', 'customer', 'metodePembayaran'])
             ->where('tipe', 'keluar')
             ->whereBetween('created_at', [$dari, Carbon::parse($sampai)->endOfDay()])
-            ->orderBy('created_at', 'DESC')
-            ->get();
+            ->orderBy('created_at')
+            ->get()
+            ->groupBy(function ($item) {
+                return $item->user_id . '|' . $item->created_at->format('Y-m-d H:i:s');
+            });
 
         $pdf = PDF::loadView('laporan.penjualan_pdf', compact('transaksi', 'dari', 'sampai'));
         return $pdf->stream("Laporan_Penjualan_{$dari}_sampai_{$sampai}.pdf");

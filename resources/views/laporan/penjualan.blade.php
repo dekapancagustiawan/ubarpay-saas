@@ -63,30 +63,67 @@
                             <th>Produk</th>
                             <th>Customer</th>
                             <th>Jumlah</th>
-                            <th>Harga Satuan</th>
-                            <th>Total</th>
+                            {{-- <th>Harga Satuan</th> --}}
+                            {{-- <th>Total</th> --}}
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($transaksi as $t)
+                        @forelse($transaksi as $key => $items)
+                            @php
+                                $first = $items->first();
+                                $totalTransaksi = $items->sum('total_harga');
+                                [$userId, $time] = explode('|', $key);
+                            @endphp
+
                             <tr>
-                                <td>{{ $t->created_at->format('d/m/Y') }}</td>
-                                <td>{{ $t->obat->nama ?? '-' }}</td>
-                                <td>{{ $t->customer->nama ?? '-' }}</td>
-                                <td>{{ $t->jumlah }}</td>
-                                <td>Rp {{ number_format($t->harga_satuan, 0, ',', '.') }}</td>
-                                <td>Rp {{ number_format($t->total_harga, 0, ',', '.') }}</td>
+                                <td>{{ \Carbon\Carbon::parse($time)->format('d/m/Y H:i') }}</td>
+                                <td>{{ $first->customer->nama ?? '-' }}</td>
+                                <td>{{ $items->sum('jumlah') }}</td>
+                                <td>Rp {{ number_format($totalTransaksi, 0, ',', '.') }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info" data-bs-toggle="collapse" data-bs-target="#detail-{{ $loop->index }}">
+                                        Detail
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr class="collapse bg-light" id="detail-{{ $loop->index }}">
+                                <td colspan="5">
+                                    <table class="table table-sm table-bordered mt-2">
+                                        <thead>
+                                            <tr>
+                                                <th>Produk</th>
+                                                <th>Jumlah</th>
+                                                <th>Harga Satuan</th>
+                                                <th>Subtotal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($items as $it)
+                                                <tr>
+                                                    <td>{{ $it->obat->nama }}</td>
+                                                    <td>{{ $it->jumlah }}</td>
+                                                    <td>Rp {{ number_format($it->harga_satuan,0,',','.') }}</td>
+                                                    <td>Rp {{ number_format($it->total_harga,0,',','.') }}</td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="text-center text-muted">Tidak ada transaksi</td></tr>
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">Tidak ada data</td>
+                            </tr>
                         @endforelse
                     </tbody>
-                    <tfoot>
+                    {{-- <tfoot>
                         <tr class="fw-bold">
                             <td colspan="5" class="text-end">Total</td>
                             <td>Rp {{ number_format($total, 0, ',', '.') }}</td>
                         </tr>
-                    </tfoot>
+                    </tfoot> --}}
                 </table>
             </div>
         </div>

@@ -24,7 +24,7 @@
                 <th>Total</th>
             </tr>
         </thead>
-        <tbody>
+        {{-- <tbody>
             @foreach ($transaksi as $t)
                 <tr>
                     <td>{{ $t->created_at->format('d/m/Y') }}</td>
@@ -35,7 +35,35 @@
                     <td>Rp {{ number_format($t->total_harga, 0, ',', '.') }}</td>
                 </tr>
             @endforeach
-        </tbody>
+        </tbody> --}}
+        <tbody>
+            @foreach($transaksi as $key => $items)
+                @php
+                    $first = $items->first();
+                    $totalTransaksi = $items->sum('total_harga');
+                    [$userId, $time] = explode('|', $key);
+                @endphp
+
+                <tr>
+                    <td colspan="6" style="background:#f0f0f0;"><strong>
+                        Transaksi: {{ \Carbon\Carbon::parse($time)->format('d/m/Y H:i') }}
+                        — Customer: {{ $first->customer->nama ?? '-' }}
+                        — Total: Rp {{ number_format($totalTransaksi,0,',','.') }}
+                    </strong></td>
+                </tr>
+
+                @foreach($items as $it)
+                    <tr>
+                        <td>{{ \Carbon\Carbon::parse($time)->format('d/m/Y') }}</td>
+                        <td>{{ $it->obat->nama }}</td>
+                        <td>{{ $first->customer->nama ?? '-' }}</td>
+                        <td>{{ $it->jumlah }}</td>
+                        <td>Rp {{ number_format($it->harga_satuan,0,',','.') }}</td>
+                        <td>Rp {{ number_format($it->total_harga,0,',','.') }}</td>
+                    </tr>
+                @endforeach
+            @endforeach
+            </tbody>
     </table>
 </body>
 </html>
