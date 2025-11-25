@@ -60,9 +60,9 @@
                     <thead>
                         <tr class="table-primary">
                             <th>Tanggal</th>
-                            <th>Produk</th>
                             <th>Customer</th>
                             <th>Jumlah</th>
+                            <th>Total Harga</th>
                             {{-- <th>Harga Satuan</th> --}}
                             {{-- <th>Total</th> --}}
                             <th>Aksi</th>
@@ -85,6 +85,13 @@
                                     <button class="btn btn-sm btn-info" data-bs-toggle="collapse" data-bs-target="#detail-{{ $loop->index }}">
                                         Detail
                                     </button>
+                                    <a href="{{ route('transaksi-obat.cetak', [
+                                            'ids' => implode(',', $items->pluck('id')->toArray())
+                                        ]) }}" 
+                                        target="_blank"
+                                        class="btn btn-sm btn-primary">
+                                            Cetak
+                                    </a>
                                 </td>
                             </tr>
 
@@ -102,7 +109,7 @@
                                         <tbody>
                                             @foreach($items as $it)
                                                 <tr>
-                                                    <td>{{ $it->obat->nama }}</td>
+                                                    <td>{{ $it->obat->nama.' - '.$it->id }}</td>
                                                     <td>{{ $it->jumlah }}</td>
                                                     <td>Rp {{ number_format($it->harga_satuan,0,',','.') }}</td>
                                                     <td>Rp {{ number_format($it->total_harga,0,',','.') }}</td>

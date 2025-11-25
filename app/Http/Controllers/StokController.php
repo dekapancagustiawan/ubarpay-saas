@@ -260,9 +260,14 @@ class StokController extends Controller
     //     return $pdf->stream('struk-penjualan.pdf');
     // }
 
-    public function cetak()
+    public function cetak(Request $request)
     {
-        $ids = session('transaksi_pdf_ids', []);
+        if ($request->ids) {
+            $ids = explode(',', $request->ids);
+        } else {
+            $ids = session('transaksi_pdf_ids', []);
+        }
+
         $transaksi = TransaksiObat::with(['obat', 'customer', 'metodePembayaran'])
             ->whereIn('id', $ids)
             ->get();
