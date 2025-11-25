@@ -237,6 +237,29 @@ class StokController extends Controller
         ]);
     }
 
+    // public function cetak()
+    // {
+    //     $ids = session('transaksi_pdf_ids', []);
+    //     $transaksi = TransaksiObat::with(['obat', 'customer', 'metodePembayaran'])
+    //         ->whereIn('id', $ids)
+    //         ->get();
+
+    //     if ($transaksi->isEmpty()) {
+    //         return redirect()->route('transaksi-obat.index')->with('error', 'Tidak ada transaksi untuk dicetak.');
+    //     }
+
+    //     $pdf = PDF::loadView('transaksi_obat.struk', [
+    //         'transaksi' => $transaksi,
+    //         'total' => $transaksi->sum('total_harga'),
+    //         'tanggal' => now()->format('d/m/Y H:i'),
+    //     ]);
+
+    //     $customPaper = [0, 0, 226, 600 + ($transaksi->count() * 50)];
+    //     $pdf->setPaper($customPaper);
+
+    //     return $pdf->stream('struk-penjualan.pdf');
+    // }
+
     public function cetak()
     {
         $ids = session('transaksi_pdf_ids', []);
@@ -248,12 +271,49 @@ class StokController extends Controller
             return redirect()->route('transaksi-obat.index')->with('error', 'Tidak ada transaksi untuk dicetak.');
         }
 
+        // Hitung total diskon item
+        $diskonItemTotal = $transaksi->sum(function ($t) {
+            // Jika pakai diskon nominal
+            if ($t->diskon_nominal) {
+                return $t->diskon_nominal * $t->jumlah;
+            }
+
+            // Jika pakai diskon persen
+            if ($t->diskon_persen) {
+                return ($t->harga_satuan * $t->jumlah) * ($t->diskon_persen / 100);
+            }
+
+            return 0;
+        });
+
+        // Diskon total transaksi (jika ada)
+        $diskonTotal = $transaksi->first()->diskon_total ?? 0;
+
+        // Grand total setelah diskon
+        $total = $transaksi->sum('total_harga');
+        $grandTotal = $total - $diskonItemTotal - $diskonTotal;
+
+        // Dynamic height
+        $height = 400 + ($transaksi->count() * 60);
+
         $pdf = PDF::loadView('transaksi_obat.struk', [
             'transaksi' => $transaksi,
-            'total' => $transaksi->sum('total_harga'),
-            'tanggal' => now()->format('d/m/Y H:i'),
+            'tanggal'   => now()->format('d/m/Y H:i'),
+            'total'     => $total,
+            'diskon_item' => $diskonItemTotal,
+            'diskon_total' => $diskonTotal,
+            'grand_total' => $grandTotal,
+            'apotek' => [
+                'nama'    => 'Apotek Sehat Selalu',
+                'alamat'  => 'Jl. Merdeka No. 27, Jakarta',
+                'telp'    => '0812-3456-7890',
+            ]
         ]);
 
+        $pdf->setPaper([0, 0, 226, $height]);
+
         return $pdf->stream('struk-penjualan.pdf');
-    }
+}
+
+
 }

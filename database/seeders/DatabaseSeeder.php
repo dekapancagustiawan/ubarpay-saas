@@ -39,40 +39,596 @@ class DatabaseSeeder extends Seeder
         // Menu Structure
         $dashboard = Menu::create([
             'title' => 'Dashboard',
-            'icon' => 'bi bi-speedometer2',
+            'icon' => 'home',
             'route' => 'dashboard',
             'order' => 1,
         ]);
 
         $userMgmt = Menu::create([
             'title' => 'User Management',
-            'icon' => 'fa-solid fa-users',
+            'icon' => 'user',
             'order' => 2,
         ]);
 
-        $users = Menu::create([
+        $data_master = Menu::create([
+            'title' => 'Data Master',
+            'icon' => 'database',
+            'order' => 2,
+        ]);
+
+        $managementStok = Menu::create([
+            'title' => 'Management Obat & Stok',
+            'icon' => 'monitor',
+            'order' => 2,
+        ]);
+
+        $laporan = Menu::create([
+            'title' => 'Laporan',
+            'icon' => 'monitor',
+            'order' => 5,
+        ]);
+
+        $users_index = Menu::create([
             'title' => 'Users',
             'route' => 'users.index',
             'parent_id' => $userMgmt->id,
             'order' => 1,
         ]);
 
-        $roles = Menu::create([
+        $roles_index = Menu::create([
             'title' => 'Roles',
             'route' => 'roles.index',
             'parent_id' => $userMgmt->id,
             'order' => 2,
         ]);
 
-        $menus = Menu::create([
+        $menus_index = Menu::create([
             'title' => 'Menus',
             'route' => 'menus.index',
             'parent_id' => $userMgmt->id,
             'order' => 3,
         ]);
 
+        $menus_store = Menu::create([
+            'title' => 'Fungsi Tambah Menu',
+            'route' => 'menus.store',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $menus_create = Menu::create([
+            'title' => 'View Tambah Menu',
+            'route' => 'menus.create',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $menus_update = Menu::create([
+            'title' => 'Fungsi Update Menu',
+            'route' => 'menus.update',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $menus_edit = Menu::create([
+            'title' => 'View Edit Menu',
+            'route' => 'menus.edit',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $menus_destroy = Menu::create([
+            'title' => 'Fungsi Hapus Menu',
+            'route' => 'menus.destroy',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // user
+        $users_store = Menu::create([
+            'title' => 'Fungsi Tambah User',
+            'route' => 'users.store',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $users_create = Menu::create([
+            'title' => 'View Tambah User',
+            'route' => 'users.create',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $users_update = Menu::create([
+            'title' => 'Fungsi Update User',
+            'route' => 'users.update',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $users_edit = Menu::create([
+            'title' => 'View Edit User',
+            'route' => 'users.edit',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $users_destroy = Menu::create([
+            'title' => 'Fungsi Hapus User',
+            'route' => 'users.destroy',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // ROLES
+        $roles_store = Menu::create([
+            'title' => 'Fungsi Tambah Role',
+            'route' => 'roles.store',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $roles_create = Menu::create([
+            'title' => 'View Tambah Role',
+            'route' => 'roles.create',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $roles_update = Menu::create([
+            'title' => 'Fungsi Update Role',
+            'route' => 'roles.update',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $roles_edit = Menu::create([
+            'title' => 'View Edit Role',
+            'route' => 'roles.edit',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $roles_destroy = Menu::create([
+            'title' => 'Fungsi Hapus Role',
+            'route' => 'roles.destroy',
+            'parent_id' => $userMgmt->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        
+        // customer
+        $customers_index = Menu::create([
+            'title' => 'Customer',
+            'route' => 'customers.index',
+            'parent_id' => $data_master->id,
+            'order' => 1,
+        ]);
+
+        $customers_store = Menu::create([
+            'title' => 'Fungsi Tambah Customer',
+            'route' => 'customers.store',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $customers_create = Menu::create([
+            'title' => 'View Tambah Customer',
+            'route' => 'customers.create',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $customers_update = Menu::create([
+            'title' => 'Fungsi Update Customer',
+            'route' => 'customers.update',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $customers_edit = Menu::create([
+            'title' => 'View Edit Customer',
+            'route' => 'customers.edit',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $customers_destroy = Menu::create([
+            'title' => 'Fungsi Hapus Customer',
+            'route' => 'customers.destroy',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // Supplier
+        $supplier_index = Menu::create([
+            'title' => 'Supplier',
+            'route' => 'supplier.index',
+            'parent_id' => $data_master->id,
+            'order' => 1,
+        ]);
+
+        $supplier_store = Menu::create([
+            'title' => 'Fungsi Tambah Supplier',
+            'route' => 'supplier.store',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $supplier_create = Menu::create([
+            'title' => 'View Tambah Supplier',
+            'route' => 'supplier.create',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $supplier_update = Menu::create([
+            'title' => 'Fungsi Update Supplier',
+            'route' => 'supplier.update',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $supplier_edit = Menu::create([
+            'title' => 'View Edit Supplier',
+            'route' => 'supplier.edit',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $supplier_destroy = Menu::create([
+            'title' => 'Fungsi Hapus Supplier',
+            'route' => 'supplier.destroy',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        //Kategori
+        $kategoriobat_index = Menu::create([
+            'title' => 'Kategori',
+            'route' => 'kategori-obat.index',
+            'parent_id' => $data_master->id,
+            'order' => 1,
+        ]);
+
+        $kategoriobat_store = Menu::create([
+            'title' => 'Fungsi Tambah Kategori',
+            'route' => 'kategori-obat.store',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $kategoriobat_create = Menu::create([
+            'title' => 'View Tambah Kategori',
+            'route' => 'kategori-obat.create',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $kategoriobat_update = Menu::create([
+            'title' => 'Fungsi Update Kategori',
+            'route' => 'kategori-obat.update',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $kategoriobat_edit = Menu::create([
+            'title' => 'View Edit Kategori',
+            'route' => 'kategori-obat.edit',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $kategoriobat_destroy = Menu::create([
+            'title' => 'Fungsi Hapus Kategori',
+            'route' => 'kategori-obat.destroy',
+            'parent_id' => $data_master->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // monioring
+        $monitoring_index = Menu::create([
+            'title' => 'Monitoring Stok & Kadaluarsa',
+            'route' => 'monitoring.index',
+            'parent_id' => $managementStok->id,
+            'order' => 1,
+        ]);
+
+        // view
+        $stok_index = Menu::create([
+            'title' => 'Stok',
+            'route' => 'stok.index',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+        ]);
+
+        $stok_masuk = Menu::create([
+            'title' => 'View Masuk Stok',
+            'route' => 'stok.masuk',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $stok_keluar = Menu::create([
+            'title' => 'Transaksi',
+            'icon' => 'monitor',
+            'route' => 'stok.keluar',
+            'order' => 6,
+        ]);
+
+        $aktivitas = Menu::create([
+            'title' => 'Aktivitas',
+            'icon' => 'user',
+            'route' => 'aktivitas.index',
+            'order' => 7,
+        ]);
+
+        // fungsi stok masuk
+        $stok_masuk_store = Menu::create([
+            'title' => 'Fungsi Masuk Stok',
+            'route' => 'stok.storeMasuk',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // fungsi stok keluar
+        $stok_keluar_store = Menu::create([
+            'title' => 'Fungsi Keluar Stok',
+            'route' => 'transaksi-obat.store',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // fungsi cetak
+        $stok_cetak = Menu::create([
+            'title' => 'Fungsi Cetak Stok',
+            'route' => 'transaksi-obat.cetak',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        // produk CRUD
+        $produk_index = Menu::create([
+            'title' => 'Produk',
+            'route' => 'obat.index',
+            'parent_id' => $managementStok->id,
+            'order' => 1,
+        ]);
+
+        $produk_store = Menu::create([
+            'title' => 'Fungsi Tambah Produk',
+            'route' => 'obat.store',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $produk_create = Menu::create([
+            'title' => 'View Tambah Produk',
+            'route' => 'obat.create',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $produk_update = Menu::create([
+            'title' => 'Fungsi Update Produk',
+            'route' => 'obat.update',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $produk_edit = Menu::create([
+            'title' => 'View Edit Produk',
+            'route' => 'obat.edit',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $produk_destroy = Menu::create([
+            'title' => 'Fungsi Hapus Produk',
+            'route' => 'obat.destroy',
+            'parent_id' => $managementStok->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
+        $laporan_penjualan_index = Menu::create([
+            'title' => 'Laporan Penjualan',
+            'route' => 'laporan.penjualan',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+        ]);
+
+        $laporan_penjualan_pdf = Menu::create([
+            'title' => 'Fungsi Laporan Penjualan PDF',
+            'route' => 'laporan.penjualan.pdf',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $laporan_penjualan_excel = Menu::create([
+            'title' => 'Fungsi Laporan Penjualan Excel',
+            'route' => 'laporan.penjualan.excel',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $laporan_pembelian_index = Menu::create([
+            'title' => 'Laporan Pembelian',
+            'route' => 'laporan.pembelian',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+        ]);
+
+        $laporan_pembelian_pdf = Menu::create([
+            'title' => 'Fungsi Laporan Pembelian PDF',
+            'route' => 'laporan.pembelian.pdf',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $laporan_pembelian_excel = Menu::create([
+            'title' => 'Fungsi Laporan Pembelian Excel',
+            'route' => 'laporan.pembelian.excel',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $laporan_stok_index = Menu::create([
+            'title' => 'Laporan Stok',
+            'route' => 'laporan.stok',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+        ]);
+
+        $laporan_stok_pdf = Menu::create([
+            'title' => 'Fungsi Laporan Stok PDF',
+            'route' => 'laporan.stok.pdf',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $laporan_stok_excel = Menu::create([
+            'title' => 'Fungsi Laporan Stok Excel',
+            'route' => 'laporan.stok.excel',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $laporan_laba_rugi_index = Menu::create([
+            'title' => 'Laporan laba rugi',
+            'route' => 'laporan.laba_rugi',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+        ]);
+
+        $laporan_laba_rugi_pdf = Menu::create([
+            'title' => 'Fungsi Laporan laba rugi PDF',
+            'route' => 'laporan.laba_rugi.pdf',
+            'parent_id' => $laporan->id,
+            'order' => 1,
+            'is_active' => false
+        ]);
+
         // Assign menus ke Admin
-        $admin->menus()->attach([$dashboard->id, $userMgmt->id, $users->id, $roles->id, $menus->id]);
+        $admin->menus()->attach([$dashboard->id, $userMgmt->id, $data_master->id, $managementStok->id, $laporan->id,
+            $users_index->id, 
+            $users_store->id,
+            $users_create->id,
+            $users_update->id,
+            $users_edit->id,
+            $users_destroy->id,
+
+            $menus_index->id,
+            $menus_store->id,
+            $menus_create->id,
+            $menus_update->id,
+            $menus_edit->id,
+            $menus_destroy->id,
+
+            $roles_index->id,
+            $roles_store->id,
+            $roles_create->id,
+            $roles_update->id,
+            $roles_edit->id,
+            $roles_destroy->id,
+
+            $customers_index->id,
+            $customers_store->id,
+            $customers_create->id,
+            $customers_update->id,
+            $customers_edit->id,
+            $customers_destroy->id,
+
+            $supplier_index->id,
+            $supplier_store->id,
+            $supplier_create->id,
+            $supplier_update->id,
+            $supplier_edit->id,
+            $supplier_destroy->id,
+
+            $kategoriobat_index->id,
+            $kategoriobat_store->id,
+            $kategoriobat_create->id,
+            $kategoriobat_update->id,
+            $kategoriobat_edit->id,
+            $kategoriobat_destroy->id,
+
+            $monitoring_index->id,
+            $stok_index->id,
+            $stok_masuk->id,
+            $stok_keluar->id,
+            $stok_masuk_store->id,
+            $stok_keluar_store->id,
+            $stok_cetak->id,
+
+            $produk_index->id,
+            $produk_store->id,
+            $produk_create->id,
+            $produk_update->id,
+            $produk_edit->id,
+            $produk_destroy->id,
+
+            $aktivitas->id,
+
+            $laporan_penjualan_index->id,
+            $laporan_penjualan_pdf->id,
+            $laporan_penjualan_excel->id,
+
+            $laporan_pembelian_index->id,
+            $laporan_pembelian_pdf->id,
+            $laporan_pembelian_excel->id,
+
+            $laporan_stok_index->id,
+            $laporan_stok_pdf->id,
+            $laporan_stok_excel->id,
+
+            $laporan_laba_rugi_index->id,
+            $laporan_laba_rugi_pdf->id,
+        ]);
 
         // Assign menu terbatas ke Staff
         $staff->menus()->attach([$dashboard->id]);
