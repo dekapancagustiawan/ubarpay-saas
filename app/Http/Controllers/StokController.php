@@ -231,7 +231,7 @@ class StokController extends Controller
         ]);
 
         // Redirect dan sertakan print_url untuk window.open()
-        return redirect()->route('stok.index')->with([
+        return redirect()->route('stok.keluar')->with([
             'success' => 'Transaksi berhasil disimpan!',
             'print_url' => route('transaksi-obat.cetak') . '?t=' . time(),
         ]);

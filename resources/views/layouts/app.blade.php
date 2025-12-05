@@ -109,10 +109,15 @@
                 <div class="collapse navbar-collapse" id="navbar-menu">
                     <ul class="navbar-nav pt-lg-3">
                         @foreach ($menus as $menu)
+                            @php
+                                $childActive = $menu->children->contains(function($child){
+                                    return request()->routeIs($child->route.'*');
+                                });
+                            @endphp
                             @if ($menu->is_active)
                                 @if ($menu->children->count() > 0)
-                                    <li class="nav-item my-1 {{ request()->routeIs($menu->route) ? 'active' : '' }}">
-                                        <a class="nav-link nav-link-main accordion-heading {{ request()->routeIs($menu->route) ? '' : 'collapsed' }}" data-target="#menu_{{ $menu->id }}" data-toggle="collapse" aria-expanded="{{ request()->routeIs($menu->route) ? true : false }}">
+                                    <li class="nav-item my-1 {{ $childActive ? 'active' : '' }}">
+                                        <a class="nav-link nav-link-main accordion-heading {{ $childActive ? '' : 'collapsed' }}" data-target="#menu_{{ $menu->id }}" data-toggle="collapse" aria-expanded="{{ $childActive ? true : false }}">
                                             <span class="nav-link-icon d-md-none d-lg-inline-block me-2">
                                                 <i data-feather="{{ $menu->icon }}"></i>
                                             </span>
@@ -121,7 +126,7 @@
                                                 <i data-feather="chevron-down" width="10" height="10"></i>
                                             </span>
                                         </a>
-                                        <ul class="collapse" id="menu_{{ $menu->id }}">
+                                        <ul class="collapse {{ $childActive ? 'show' : '' }}" id="menu_{{ $menu->id }}">
                                             @foreach ($menu->children as $child)
                                                 @if ($child->is_active)
                                                     @php
