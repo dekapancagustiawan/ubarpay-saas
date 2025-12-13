@@ -75,7 +75,6 @@
         input {
             width:100%;
             padding-top: 12px;
-            padding-left: 14px;
             padding-bottom: 12px;
             border-radius:10px;
             border:1px solid rgba(255,255,255,0.06);
@@ -126,6 +125,36 @@
             color:var(--muted);
             font-size:12px;
         }
+        /* Scope to the login card to avoid affecting other inputs */
+        .login-card input,
+        .login-card .form-control {
+            width: 100%;
+            box-sizing: border-box; /* include padding in width calc */
+            padding: 12px 48px 12px 14px; /* top right bottom left */
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: #0a111e;
+            color: #e6eef6;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        /* Better placeholder styling (modern & cross-browser) */
+        .login-card input::placeholder { color: var(--muted); opacity: 0.95; }    /* modern browsers */
+        .login-card input::-webkit-input-placeholder { color: var(--muted); }     /* Chrome/Safari/Edge */
+        .login-card input:-ms-input-placeholder { color: var(--muted); }         /* IE 10+ */
+
+        .login-card .toggle-eye {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9aa4b2;
+            border: none;
+            background: transparent;
+        }
+
     </style>
 </head>
 
@@ -160,10 +189,9 @@
                    placeholder="••••••••" required>
 
             <!-- ICON MATA -->
-            <span onclick="togglePassword()" 
-                  style="position:absolute; right:14px; top:31px; cursor:pointer; color:#9aa4b2;">
-
-                <!-- Eye Open -->
+            <button type="button" class="toggle-eye" aria-label="Toggle password visibility" onclick="togglePassword()">
+  <!-- svg icons here -->
+   <!-- Eye Open -->
                 <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" width="23" height="23"
                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                      stroke-linejoin="round">
@@ -179,7 +207,7 @@
                     <path d="M1 1l22 22"/>
                 </svg>
 
-            </span>
+            </button>
         </div>
 
         <button class="btn">Masuk</button>
