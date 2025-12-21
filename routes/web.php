@@ -12,6 +12,7 @@ use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -52,6 +53,8 @@ Route::middleware('auth', 'check.role', 'activity')->group(function () {
 
     Route::post('transaksi-obat/keluar', [StokController::class, 'storeKeluar'])->name('transaksi-obat.store');
     Route::get('transaksi-obat/cetak', [StokController::class, 'cetak'])->name('transaksi-obat.cetak');
+    Route::get('transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('transaksi/{id_transaksi}', [TransaksiController::class, 'detail'])->name('transaksi.detail');
 
     Route::get('monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
 

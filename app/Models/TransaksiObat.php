@@ -12,7 +12,7 @@ class TransaksiObat extends Model
     use HasFactory;
 
     protected $fillable = [
-        'obat_id', 'stok_id', 'tipe', 'jumlah', 'keterangan', 'user_id', 'harga_satuan', 'total_harga', 'customer_id', 'metode_pembayaran_id', 'no_kartu'
+        'obat_id', 'stok_id', 'id_transaksi', 'tipe', 'jumlah', 'keterangan', 'user_id', 'harga_satuan', 'total_harga', 'customer_id', 'metode_pembayaran_id', 'no_kartu'
     ];
 
     public function metodePembayaran()
@@ -127,6 +127,50 @@ class TransaksiObat extends Model
             ->orderBy('total', 'DESC')
             ->limit(10)
             ->get();
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
+
+    public static function getTransaksi()
+    {
+        $datas = array();
+        try {
+            $datas = DB::table('transaksi_obats')
+            ->select(
+                'id_transaksi',
+                'customer_id',
+                'metode_pembayaran_id',
+                'status',
+                DB::raw('SUM(total_harga) as total_harga'),
+                DB::raw('MAX(created_at) as tanggal')
+            )
+            ->where('tipe', 'keluar')
+            ->groupBy(
+                'id_transaksi',
+                'customer_id',
+                'metode_pembayaran_id',
+                'status'
+            )
+            ->orderBy('tanggal', 'desc')
+            ->get();
+    
+            return $datas;
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    } 
+
+    public static function getById($id_transaksi)
+    {
+        try {
+            $items = DB::table('transaksi_obats')
+            ->select('metode_pembayaran.nama as nama_metode_pembayaran', 'transaksi_obats.*')
+            ->join('metode_pembayaran', 'metode_pembayaran.id', 'transaksi_obats.metode_pembayaran_id')
+            ->where('transaksi_obats.id_transaksi', $id_transaksi)
+            ->get();
+
+            return $items;
         } catch (\Throwable $th) {
             //throw $th;
         }
