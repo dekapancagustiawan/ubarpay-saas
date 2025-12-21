@@ -42,9 +42,9 @@ class DatabaseSeeder extends Seeder
         $dashboard = Menu::updateOrCreate(
             ['route' => 'dashboard'],
             [
-                // 'title' => 'Dashboard',
+                'title' => 'Dashboard',
                 'icon' => 'home',
-                'route' => 'dashboard',
+                // 'route' => 'dashboard',
                 'order' => 1,
             ]);
 
