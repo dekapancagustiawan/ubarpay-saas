@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\TransaksiHelper;
 use App\Models\Customer;
 use App\Models\MetodePembayaran;
 use App\Models\Obat;
@@ -184,6 +185,7 @@ class StokController extends Controller
         } else {
             $customerId = $request->customer_id;
         }
+        $transaksi_id = TransaksiHelper::createIDTransasksi($customerId);
 
         foreach ($items as $item) {
             if (empty($item['id']) || empty($item['stok_id']) || empty($item['jumlah'])) {
@@ -219,6 +221,7 @@ class StokController extends Controller
                 'metode_pembayaran_id' => $request->metode_pembayaran_id,
                 'no_kartu' => $request->no_kartu,
                 'status' => 'selesai',
+                'id_transaksi' => $transaksi_id
             ]);
 
             $transaksiList[] = $transaksi;
@@ -231,7 +234,7 @@ class StokController extends Controller
         ]);
 
         // Redirect dan sertakan print_url untuk window.open()
-        return redirect()->route('stok.keluar')->with([
+        return redirect()->route('transaksi.index')->with([
             'success' => 'Transaksi berhasil disimpan!',
             'print_url' => route('transaksi-obat.cetak') . '?t=' . time(),
         ]);

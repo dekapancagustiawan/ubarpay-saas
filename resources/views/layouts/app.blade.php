@@ -61,6 +61,10 @@
         $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
         $stokMenipisCount = \App\Models\Stok::menipis()->count();
         $stokKadaluarsaCount = \App\Models\Stok::kadaluarsa()->count();
+        $menus = Auth::user()->role->menus
+            ->where('parent_id', null)
+            ->where('is_active', true)
+            ->sortBy('order');
     @endphp
 
     <div class="wrapper">
