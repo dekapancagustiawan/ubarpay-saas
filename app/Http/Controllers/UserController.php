@@ -29,6 +29,13 @@ class UserController extends Controller
         return view('users.index', compact('users', 'menus'));
     }
 
+    public function setting()
+    {
+        $user = Auth::user();
+        $roles = Role::all();
+        return view('users.setting', compact('user', 'roles'));
+    }
+
     public function create()
     {
         $roles = Role::all();
@@ -75,14 +82,35 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email,' . $user->id,
             'role_id' => 'nullable|exists:roles,id',
         ]);
+        $dataupdate = [
+            'name' => $request->name,
+            'email' => $request->email,
+            'role_id' => $request->role_id,
+        ];
+        if ($request->password != null) {
+            $dataupdate['password'] = bcrypt($request->password);
+        }
+        
+        $user->update($dataupdate);
+
+        return redirect()->route('user.setting')->with('success', 'User updated successfully');
+    }
+
+    public function updatesetting(Request $request, $id)
+    {
+        $user = User::find($id);
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+        ]);
 
         $user->update([
             'name' => $request->name,
             'email' => $request->email,
-            'role_id' => $request->role_id,
+            'password' => bcrypt($request->password),
         ]);
 
-        return redirect()->route('users.index')->with('success', 'User updated successfully');
+        return redirect()->route('user.setting')->with('success', 'User updated successfully');
     }
 
     public function destroy(User $user)

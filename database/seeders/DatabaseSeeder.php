@@ -49,7 +49,7 @@ class DatabaseSeeder extends Seeder
             ]);
 
         $userMgmt = Menu::updateOrCreate(
-            ['title' => 'user Management'],
+            ['title' => 'User Management'],
             [
                 // 'title' => 'User Management',
                 'icon' => 'user',
@@ -84,16 +84,14 @@ class DatabaseSeeder extends Seeder
             ['route' => 'users.index'],
             [
                 'title' => 'Users',
-                // 'route' => 'users.index',
                 'parent_id' => $userMgmt->id,
                 'order' => 1,
             ]);
 
         $roles_index = Menu::updateOrCreate(
-            ['route' => 'users.index'],
+            ['route' => 'roles.index'],
             [
                 'title' => 'Roles',
-                // 'route' => 'roles.index',
                 'parent_id' => $userMgmt->id,
                 'order' => 2,
             ]);
@@ -102,7 +100,6 @@ class DatabaseSeeder extends Seeder
             ['route' => 'menus.index'],
             [
                 'title' => 'Menus',
-                // 'route' => 'menus.index',
                 'parent_id' => $userMgmt->id,
                 'order' => 3,
             ]);
@@ -595,8 +592,21 @@ class DatabaseSeeder extends Seeder
             'is_active' => false
         ]);
 
+        $setting_index = Menu::updateOrCreate(['route' => 'user.setting'], [
+            'title' => 'Pengaturan',
+            'order' => 1,
+            'is_active' => false
+        ]);
+
+        $setting_update = Menu::updateOrCreate(['route' => 'user.update.setting'], [
+            'title' => 'Fungsi Update Setting',
+            'parent_id' => $setting_index->id,
+            'order' => 3,
+            'is_active' => false
+        ]);
+
         // Assign menus ke Admin
-        $admin->menus()->syncWithoutDetaching([$dashboard->id, $userMgmt->id, $data_master->id, $managementStok->id, $laporan->id,
+        $admin->menus()->syncWithoutDetaching([$dashboard->id, $setting_index->id, $userMgmt->id, $data_master->id, $managementStok->id, $laporan->id,
             $users_index->id, 
             $users_store->id,
             $users_create->id,
@@ -673,9 +683,11 @@ class DatabaseSeeder extends Seeder
 
             $transaksi_index->id,
             $transaksi_detail->id,
+
+            $setting_update->id
         ]);
 
         // Assign menu terbatas ke Staff
-        $staff->menus()->syncWithoutDetaching([$dashboard->id]);
+        $staff->menus()->syncWithoutDetaching([$dashboard->id, $setting_index->id, $setting_update->id]);
     }
 }
