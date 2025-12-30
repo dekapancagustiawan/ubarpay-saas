@@ -45,6 +45,8 @@ Route::middleware('auth', 'check.role', 'activity')->group(function () {
     Route::resource('supplier', SupplierController::class);
     Route::resource('kategori-obat', KategoriObatController::class);
     Route::resource('customers', CustomerController::class);
+    Route::get('setting', [UserController::class, 'setting'])->name('user.setting');
+    Route::post('setting/update/{id}', [UserController::class, 'updatesetting'])->name('user.update.setting');
 
     Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
     Route::get('/stok/masuk', [StokController::class, 'createMasuk'])->name('stok.masuk');

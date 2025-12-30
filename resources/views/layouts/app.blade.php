@@ -105,7 +105,7 @@
                             {{-- <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a> --}}
                             <a href="{{ route('monitoring.index') }}" class="dropdown-item">Pemberitahuan</a>
                             <div class="dropdown-divider"></div>
-                            {{-- <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a> --}}
+                            <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
                             <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
                         </div>
                     </div>
@@ -231,7 +231,7 @@
                             {{-- <a href="{{ url('activitylog') }}" class="dropdown-item">Aktivitas</a> --}}
                             <a href="{{ route('monitoring.index') }}" class="dropdown-item">Pemberitahuan</a>
                             <div class="dropdown-divider"></div>
-                            {{-- <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a> --}}
+                            <a href="{{ url('setting') }}" class="dropdown-item">Pengaturan</a>
                             <a href="{{ url('logout') }}" class="dropdown-item">Keluar</a>
                         </div>
                     </div>
