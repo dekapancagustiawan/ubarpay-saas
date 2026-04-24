@@ -53,32 +53,58 @@ class DatabaseSeeder extends Seeder
             [
                 // 'title' => 'User Management',
                 'icon' => 'user',
-                'order' => 2,
+                'order' => 9,
             ]);
 
-        $data_master = Menu::updateOrCreate(
-            ['title' => 'Data Master'],
+        $sales = Menu::updateOrCreate(
+            ['title' => 'Sales'],
             [
-                // 'title' => 'Data Master',
                 'icon' => 'database',
-                'order' => 2,
+                'order' => 3,
             ]);
 
-        $managementStok = Menu::updateOrCreate(
-            ['title' => 'Management Obat & Stok'],
+        $people = Menu::updateOrCreate(
+            ['title' => 'People'],
             [
-                // 'title' => 'Management Obat & Stok',
-                'icon' => 'monitor',
-                'order' => 2,
+                'icon' => 'database',
+                'order' => 4,
             ]);
-
-        $laporan = Menu::updateOrCreate(
-            ['title' => 'Laporan'],
+        
+        $service = Menu::updateOrCreate(
+            ['title' => 'Service'],
             [
-                // 'title' => 'Laporan',
-                'icon' => 'monitor',
+                'icon' => 'database',
                 'order' => 5,
             ]);
+
+        $analytics = Menu::updateOrCreate(
+            ['title' => 'Analytics'],
+            [
+                'icon' => 'database',
+                'order' => 6,
+            ]);
+
+        $marketing = Menu::updateOrCreate(
+            ['title' => 'Marketing'],
+            [
+                'icon' => 'database',
+                'order' => 7,
+            ]);
+
+        $setting = Menu::updateOrCreate(
+            ['title' => 'Settings'],
+            [
+                'icon' => 'database',
+                'order' => 8,
+            ]);
+
+        // $laporan = Menu::updateOrCreate(
+        //     ['title' => 'Laporan'],
+        //     [
+        //         // 'title' => 'Laporan',
+        //         'icon' => 'monitor',
+        //         'order' => 5,
+        //     ]);
 
         $users_index = Menu::updateOrCreate(
             ['route' => 'users.index'],
@@ -239,14 +265,14 @@ class DatabaseSeeder extends Seeder
         $customers_index = Menu::updateOrCreate(['route' => 'customers.index'], [
             'title' => 'Customer',
             // 'route' => 'customers.index',
-            'parent_id' => $data_master->id,
-            'order' => 1,
+            'parent_id' => $people->id,
+            'order' => 2,
         ]);
 
         $customers_store = Menu::updateOrCreate(['route' => 'customers.store'], [
             'title' => 'Fungsi Tambah Customer',
             // 'route' => 'customers.store',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -254,7 +280,7 @@ class DatabaseSeeder extends Seeder
         $customers_create = Menu::updateOrCreate(['route' => 'customers.create'], [
             'title' => 'View Tambah Customer',
             // 'route' => 'customers.create',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -262,7 +288,7 @@ class DatabaseSeeder extends Seeder
         $customers_update = Menu::updateOrCreate(['route' => 'customers.update'], [
             'title' => 'Fungsi Update Customer',
             // 'route' => 'customers.update',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -270,7 +296,7 @@ class DatabaseSeeder extends Seeder
         $customers_edit = Menu::updateOrCreate(['route' => 'customers.edit'], [
             'title' => 'View Edit Customer',
             // 'route' => 'customers.edit',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -278,7 +304,7 @@ class DatabaseSeeder extends Seeder
         $customers_destroy = Menu::updateOrCreate( ['route' => 'customers.destroy'], [
             'title' => 'Fungsi Hapus Customer',
             // 'route' => 'customers.destroy',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -287,14 +313,14 @@ class DatabaseSeeder extends Seeder
         $supplier_index = Menu::updateOrCreate(['route' => 'supplier.index'], [
             'title' => 'Supplier',
             // 'route' => 'supplier.index',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 1,
         ]);
 
         $supplier_store = Menu::updateOrCreate(['route' => 'supplier.store'], [
             'title' => 'Fungsi Tambah Supplier',
             // 'route' => 'supplier.store',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -302,7 +328,7 @@ class DatabaseSeeder extends Seeder
         $supplier_create = Menu::updateOrCreate(['route' => 'supplier.create'], [
             'title' => 'View Tambah Supplier',
             // 'route' => 'supplier.create',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -310,7 +336,7 @@ class DatabaseSeeder extends Seeder
         $supplier_update = Menu::updateOrCreate(['route' => 'supplier.update'], [
             'title' => 'Fungsi Update Supplier',
             // 'route' => 'supplier.update',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -318,7 +344,7 @@ class DatabaseSeeder extends Seeder
         $supplier_edit = Menu::updateOrCreate(['route' => 'supplier.edit'], [
             'title' => 'View Edit Supplier',
             // 'route' => 'supplier.edit',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -326,7 +352,7 @@ class DatabaseSeeder extends Seeder
         $supplier_destroy = Menu::updateOrCreate(['route' => 'supplier.destroy'], [
             'title' => 'Fungsi Hapus Supplier',
             // 'route' => 'supplier.destroy',
-            'parent_id' => $data_master->id,
+            'parent_id' => $people->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -335,14 +361,14 @@ class DatabaseSeeder extends Seeder
         $kategoriobat_index = Menu::updateOrCreate(['route' => 'kategori-obat.index'], [
             'title' => 'Kategori',
             // 'route' => 'kategori-obat.index',
-            'parent_id' => $data_master->id,
+            'parent_id' => $service->id,
             'order' => 1,
         ]);
 
         $kategoriobat_store = Menu::updateOrCreate(['route' => 'kategori-obat.store'], [
             'title' => 'Fungsi Tambah Kategori',
             // 'route' => 'kategori-obat.store',
-            'parent_id' => $data_master->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -350,7 +376,7 @@ class DatabaseSeeder extends Seeder
         $kategoriobat_create = Menu::updateOrCreate(['route' => 'kategori-obat.create'], [
             'title' => 'View Tambah Kategori',
             // 'route' => 'kategori-obat.create',
-            'parent_id' => $data_master->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -358,7 +384,7 @@ class DatabaseSeeder extends Seeder
         $kategoriobat_update = Menu::updateOrCreate(['route' => 'kategori-obat.update'], [
             'title' => 'Fungsi Update Kategori',
             // 'route' => 'kategori-obat.update',
-            'parent_id' => $data_master->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -366,7 +392,7 @@ class DatabaseSeeder extends Seeder
         $kategoriobat_edit = Menu::updateOrCreate(['route' => 'kategori-obat.edit'], [
             'title' => 'View Edit Kategori',
             // 'route' => 'kategori-obat.edit',
-            'parent_id' => $data_master->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -374,7 +400,7 @@ class DatabaseSeeder extends Seeder
         $kategoriobat_destroy = Menu::updateOrCreate(['route' => 'kategori-obat.destroy'], [
             'title' => 'Fungsi Hapus Kategori',
             // 'route' => 'kategori-obat.destroy',
-            'parent_id' => $data_master->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -382,8 +408,7 @@ class DatabaseSeeder extends Seeder
         // monioring
         $monitoring_index = Menu::updateOrCreate(['route' => 'monitoring.index'], [
             'title' => 'Monitoring Stok & Kadaluarsa',
-            // 'route' => 'monitoring.index',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $analytics->id,
             'order' => 1,
         ]);
 
@@ -391,30 +416,28 @@ class DatabaseSeeder extends Seeder
         $stok_index = Menu::updateOrCreate(['route' => 'stok.index'], [
             'title' => 'Stok',
             // 'route' => 'stok.index',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
         ]);
 
         $stok_masuk = Menu::updateOrCreate(['route' => 'stok.masuk'], [
             'title' => 'View Masuk Stok',
             // 'route' => 'stok.masuk',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
 
         $stok_keluar = Menu::updateOrCreate(['route' => 'stok.keluar'], [
-            'title' => 'View Stok Keluar',
-            'icon' => 'monitor',
-            // 'route' => 'stok.keluar',
-            'order' => 6,
-            'is_active' => false
+            'title' => 'Transaksi',
+            'order' => 1,
+            'parent_id' => $sales->id,
         ]);
 
         $aktivitas = Menu::updateOrCreate(['route' => 'aktivitas.index'], [
             'title' => 'Aktivitas',
             'icon' => 'user',
-            // 'route' => 'aktivitas.index',
+            'parent_id' => $userMgmt->id,
             'order' => 7,
         ]);
 
@@ -422,7 +445,7 @@ class DatabaseSeeder extends Seeder
         $stok_masuk_store = Menu::updateOrCreate(['route' => 'stok.storeMasuk'], [
             'title' => 'Fungsi Masuk Stok',
             // 'route' => 'stok.storeMasuk',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -431,7 +454,7 @@ class DatabaseSeeder extends Seeder
         $stok_keluar_store = Menu::updateOrCreate(['route' => 'transaksi-obat.store'], [
             'title' => 'Fungsi Keluar Stok',
             // 'route' => 'transaksi-obat.store',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -440,7 +463,7 @@ class DatabaseSeeder extends Seeder
         $stok_cetak = Menu::updateOrCreate(['route' => 'transaksi-obat.cetak'], [
             'title' => 'Fungsi Cetak Stok',
             // 'route' => 'transaksi-obat.cetak',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -449,14 +472,14 @@ class DatabaseSeeder extends Seeder
         $produk_index = Menu::updateOrCreate(['route' => 'obat.index'], [
             'title' => 'Produk',
             // 'route' => 'obat.index',
-            'parent_id' => $managementStok->id,
-            'order' => 1,
+            'parent_id' => $service->id,
+            'order' => 2,
         ]);
 
         $produk_store = Menu::updateOrCreate(['route' => 'obat.store'], [
             'title' => 'Fungsi Tambah Produk',
             // 'route' => 'obat.store',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -464,7 +487,7 @@ class DatabaseSeeder extends Seeder
         $produk_create = Menu::updateOrCreate(['route' => 'obat.create'], [
             'title' => 'View Tambah Produk',
             // 'route' => 'obat.create',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -472,7 +495,7 @@ class DatabaseSeeder extends Seeder
         $produk_update = Menu::updateOrCreate(['route' => 'obat.update'], [
             'title' => 'Fungsi Update Produk',
             // 'route' => 'obat.update',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -480,7 +503,7 @@ class DatabaseSeeder extends Seeder
         $produk_edit = Menu::updateOrCreate(['route' => 'obat.edit'], [
             'title' => 'View Edit Produk',
             // 'route' => 'obat.edit',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
@@ -488,100 +511,88 @@ class DatabaseSeeder extends Seeder
         $produk_destroy = Menu::updateOrCreate(['route' => 'obat.destroy'], [
             'title' => 'Fungsi Hapus Produk',
             // 'route' => 'obat.destroy',
-            'parent_id' => $managementStok->id,
+            'parent_id' => $service->id,
             'order' => 3,
             'is_active' => false
         ]);
 
         $laporan_penjualan_index = Menu::updateOrCreate(['route' => 'laporan.penjualan'], [
-            'title' => 'Laporan Penjualan',
-            // 'route' => 'laporan.penjualan',
-            'parent_id' => $laporan->id,
-            'order' => 1,
+            'title' => 'Sales Report',
+            'parent_id' => $analytics->id,
+            'order' => 2,
         ]);
 
         $laporan_penjualan_pdf = Menu::updateOrCreate(['route' => 'laporan.penjualan.pdf'], [
-            'title' => 'Fungsi Laporan Penjualan PDF',
-            // 'route' => 'laporan.penjualan.pdf',
-            'parent_id' => $laporan->id,
+            'title' => 'Fungsi Laporan Sales PDF',
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
         $laporan_penjualan_excel = Menu::updateOrCreate(['route' => 'laporan.penjualan.excel'], [
-            'title' => 'Fungsi Laporan Penjualan Excel',
-            // 'route' => 'laporan.penjualan.excel',
-            'parent_id' => $laporan->id,
+            'title' => 'Fungsi Laporan Sales Excel',
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
         $laporan_pembelian_index = Menu::updateOrCreate(['route' => 'laporan.pembelian'], [
-            'title' => 'Laporan Pembelian',
-            // 'route' => 'laporan.pembelian',
-            'parent_id' => $laporan->id,
-            'order' => 1,
+            'title' => 'Purchase Report',
+            'parent_id' => $analytics->id,
+            'order' => 3,
         ]);
 
         $laporan_pembelian_pdf = Menu::updateOrCreate(['route' => 'laporan.pembelian.pdf'], [
-            'title' => 'Fungsi Laporan Pembelian PDF',
-            // 'route' => 'laporan.pembelian.pdf',
-            'parent_id' => $laporan->id,
+            'title' => 'Fungsi Laporan Purchase PDF',
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
         $laporan_pembelian_excel = Menu::updateOrCreate(['route' => 'laporan.pembelian.excel'], [
-            'title' => 'Fungsi Laporan Pembelian Excel',
-            // 'route' => 'laporan.pembelian.excel',
-            'parent_id' => $laporan->id,
+            'title' => 'Fungsi Laporan Purchase Excel',
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
         $laporan_stok_index = Menu::updateOrCreate(['route' => 'laporan.stok'], [
             'title' => 'Laporan Stok',
-            // 'route' => 'laporan.stok',
-            'parent_id' => $laporan->id,
-            'order' => 1,
+            'parent_id' => $analytics->id,
+            'order' => 5,
         ]);
 
         $laporan_stok_pdf = Menu::updateOrCreate(['route' => 'laporan.stok.pdf'],[
             'title' => 'Fungsi Laporan Stok PDF',
-            // 'route' => 'laporan.stok.pdf',
-            'parent_id' => $laporan->id,
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
         $laporan_stok_excel = Menu::updateOrCreate(['route' => 'laporan.stok.excel'], [
             'title' => 'Fungsi Laporan Stok Excel',
-            // 'route' => 'laporan.stok.excel',
-            'parent_id' => $laporan->id,
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
         $laporan_laba_rugi_index = Menu::updateOrCreate(['route' => 'laporan.laba_rugi'], [
-            'title' => 'Laporan laba rugi',
-            // 'route' => 'laporan.laba_rugi',
-            'parent_id' => $laporan->id,
-            'order' => 1,
+            'title' => 'Profit Report',
+            'parent_id' => $analytics->id,
+            'order' => 4,
         ]);
 
         $laporan_laba_rugi_pdf = Menu::updateOrCreate(['route' => 'laporan.laba_rugi.pdf'], [
-            'title' => 'Fungsi Laporan laba rugi PDF',
-            // 'route' => 'laporan.laba_rugi.pdf',
-            'parent_id' => $laporan->id,
+            'title' => 'Fungsi Laporan Profit PDF',
+            'parent_id' => $analytics->id,
             'order' => 1,
             'is_active' => false
         ]);
 
-        $transaksi_index = Menu::updateOrCreate(['route' => 'transaksi.index'], [
-            'title' => 'Transaksi',
-            'icon' => 'monitor',
-            // 'route' => 'transaksi.index',
-            'order' => 6,
+        $order_history_index = Menu::updateOrCreate(['route' => 'transaksi.index'], [
+            'title' => 'Order History',
+            'parent_id' => $sales->id,
+            'order' => 2,
         ]);
 
         $transaksi_detail = Menu::updateOrCreate(['route' => 'transaksi.detail'], [
@@ -592,21 +603,42 @@ class DatabaseSeeder extends Seeder
             'is_active' => false
         ]);
 
-        $setting_index = Menu::updateOrCreate(['route' => 'user.setting'], [
-            'title' => 'Pengaturan',
-            'order' => 1,
-            'is_active' => false
-        ]);
-
         $setting_update = Menu::updateOrCreate(['route' => 'user.update.setting'], [
             'title' => 'Fungsi Update Setting',
-            'parent_id' => $setting_index->id,
+            'parent_id' => $setting->id,
             'order' => 3,
             'is_active' => false
         ]);
 
+        $landing_index = Menu::updateOrCreate(['route' => 'landing.index'], [
+            'title' => 'Landing Page',
+            'parent_id' => $marketing->id,
+            'order' => 1,
+        ]);
+
+        $general_index = Menu::updateOrCreate(['route' => 'general.setting.index'], [
+            'title' => 'General',
+            'parent_id' => $setting->id,
+            'order' => 1,
+        ]);
+
+        $account_index = Menu::updateOrCreate(['route' => 'user.setting'], [
+            'title' => 'Account',
+            'parent_id' => $setting->id,
+            'order' => 1,
+        ]);
+
         // Assign menus ke Admin
-        $admin->menus()->syncWithoutDetaching([$dashboard->id, $setting_index->id, $userMgmt->id, $data_master->id, $managementStok->id, $laporan->id,
+        $admin->menus()->syncWithoutDetaching([
+            $dashboard->id, 
+            $sales->id, 
+            $people->id,
+            $service->id, 
+            $analytics->id, 
+            $marketing->id, 
+            $setting->id,
+            $userMgmt->id,
+
             $users_index->id, 
             $users_store->id,
             $users_create->id,
@@ -681,13 +713,22 @@ class DatabaseSeeder extends Seeder
             $laporan_laba_rugi_index->id,
             $laporan_laba_rugi_pdf->id,
 
-            $transaksi_index->id,
             $transaksi_detail->id,
 
-            $setting_update->id
+            $setting_update->id,
+
+            //marketing
+            $landing_index->id,
+            
+            // setting
+            $general_index->id,
+            $account_index->id,
+
+            // sales
+            $order_history_index->id
         ]);
 
         // Assign menu terbatas ke Staff
-        $staff->menus()->syncWithoutDetaching([$dashboard->id, $setting_index->id, $setting_update->id]);
+        $staff->menus()->syncWithoutDetaching([$dashboard->id, $setting->id, $account_index->id, $setting_update->id, $general_index->id]);
     }
 }
