@@ -55,27 +55,19 @@
                         <a class="nav-link px-3 active" aria-current="page" href="{{ url('/#home') }}">Beranda</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="{{ url('/#service') }}">Fitur</a>
+                        <a class="nav-link px-3" href="{{ url('/#service') }}">Layanan</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="{{ url('/#price') }}">Harga</a>
+                        <a class="nav-link px-3" href="{{ url('/#gallery') }}">Galeri</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="{{ url('/#') }}">Blog</a>
+                        <a class="nav-link px-3" href="{{ url('/#testimony') }}">Testimoni</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="{{ url('/#mobile') }}">FAQ</a>
+                        <a class="nav-link px-3" href="{{ url('/#maps') }}">Lokasi</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3" href="{{ url('/#help') }}">Bantuan</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link px-3" href="{{ url('/#help') }}">Panduan</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link px-3 btn btn-outline-primary rounded-pill" href="{{ url('login') }}">
-                            <i data-feather="log-in" width="16" height="16" class="me-2"></i> Masuk
-                        </a>
+                        <a class="nav-link px-3" href="{{ url('/#help') }}">Kontak</a>
                     </li>
                 </ul>
             </div>

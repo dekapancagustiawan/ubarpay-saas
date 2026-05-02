@@ -28,7 +28,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('landing');
+    $profile = App\Models\CompanyProfile::first();
+    if (!$profile) {
+        $profile = new App\Models\CompanyProfile();
+    }
+    $galleries = App\Models\CompanyGallery::all();
+    $testimonies = App\Models\CompanyTestimony::all();
+    return view('landing', compact('profile', 'galleries', 'testimonies'));
 })->name('landing');
 
 // Auth manual
@@ -38,6 +44,12 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth', 'check.role', 'activity')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/company-profile', [App\Http\Controllers\CompanyProfileController::class, 'edit'])->name('company-profile.edit');
+    Route::put('/company-profile', [App\Http\Controllers\CompanyProfileController::class, 'update'])->name('company-profile.update');
+    Route::post('/company-profile/gallery', [App\Http\Controllers\CompanyProfileController::class, 'storeGallery'])->name('company-profile.gallery.store');
+    Route::delete('/company-profile/gallery/{id}', [App\Http\Controllers\CompanyProfileController::class, 'destroyGallery'])->name('company-profile.gallery.destroy');
+    Route::post('/company-profile/testimony', [App\Http\Controllers\CompanyProfileController::class, 'storeTestimony'])->name('company-profile.testimony.store');
+    Route::delete('/company-profile/testimony/{id}', [App\Http\Controllers\CompanyProfileController::class, 'destroyTestimony'])->name('company-profile.testimony.destroy');
     Route::resource('roles', RoleController::class);
     Route::resource('menus', MenuController::class);
     Route::resource('users', UserController::class);

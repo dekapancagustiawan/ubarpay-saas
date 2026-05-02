@@ -119,7 +119,7 @@
                                 });
                             @endphp
                             @if ($menu->is_active)
-                                @if ($menu->children->count() > 0)
+                                @if ($menu->children->where('is_active', true)->count() > 0)
                                     <li class="nav-item my-1 {{ $childActive ? 'active' : '' }}">
                                         <a class="nav-link nav-link-main accordion-heading {{ $childActive ? '' : 'collapsed' }}" data-target="#menu_{{ $menu->id }}" data-toggle="collapse" aria-expanded="{{ $childActive ? true : false }}">
                                             <span class="nav-link-icon d-md-none d-lg-inline-block me-2">
