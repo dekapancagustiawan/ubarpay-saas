@@ -58,7 +58,7 @@
                                     <form action="{{ route('roles.destroy', $role->id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger p-2" onclick="return confirm('Yakin hapus role ini?')">
+                                        <button type="button" class="btn btn-danger p-2 btn-delete" data-confirm="Yakin hapus role ini?">
                                             <i data-feather="trash" width="16" height="16"></i>
                                         </button>
                                     </form>

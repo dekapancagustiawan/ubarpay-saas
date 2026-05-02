@@ -60,10 +60,10 @@
                                     <a href="{{ route('menus.edit', $menuItem->id) }}" class="btn btn-warning btn-sm p-2">
                                         <i data-feather="edit-3" width="16" height="16" class=""></i>
                                     </a>
-                                    <form action="{{ route('menus.destroy', $menuItem->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin hapus menu ini?')">
+                                    <form action="{{ route('menus.destroy', $menuItem->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="btn btn-danger btn-sm p-2">
+                                        <button type="button" class="btn btn-danger btn-sm p-2 btn-delete" data-confirm="Yakin hapus menu ini?">
                                             <i data-feather="trash" width="16" height="16"></i>
                                         </button>
                                     </form>
