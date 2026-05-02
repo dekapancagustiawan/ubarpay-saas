@@ -66,7 +66,7 @@
                                 </a>
                                 <form action="{{ route('customers.destroy', $c->id) }}" method="POST" class="d-inline">
                                     @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-danger p-2" onclick="return confirm('Hapus customer ini?')">
+                                    <button type="button" class="btn btn-sm btn-danger p-2 btn-delete" data-confirm="Hapus customer ini?">
                                         <i data-feather="trash" width="16" height="16"></i>
                                     </button>
                                 </form>

@@ -199,30 +199,3 @@
     </div>
 </div>
 @endsection
-
-@section('script')
-<script>
-    $(document).ready(function() {
-        $('.btn-delete').on('click', function(e) {
-            e.preventDefault();
-            var form = $(this).closest('form');
-            var message = $(this).data('confirm') || 'Apakah Anda yakin ingin menghapus data ini?';
-            
-            Swal.fire({
-                title: 'Konfirmasi Hapus',
-                text: message,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Ya, Hapus!',
-                cancelButtonText: 'Batal'
-            }).then((result) => {
-                if (result.value) {
-                    form.submit();
-                }
-            });
-        });
-    });
-</script>
-@endsection

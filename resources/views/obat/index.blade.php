@@ -59,7 +59,7 @@
                                 </a>
                                 <form action="{{ route('obat.destroy', $obat) }}" method="POST" class="d-inline">
                                 @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-danger p-2" onclick="return confirm('Hapus obat ini?')">
+                                <button type="button" class="btn btn-sm btn-danger p-2 btn-delete" data-confirm="Hapus obat ini?">
                                     <i data-feather="trash" width="16" height="16"></i>
                                 </button>
                                 </form>

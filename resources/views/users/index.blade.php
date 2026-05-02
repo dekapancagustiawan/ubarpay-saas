@@ -61,10 +61,10 @@
                                 <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-warning p-2">
                                     <i data-feather="edit-3" width="16" height="16" class=""></i>
                                 </a>
-                                <form action="{{ route('users.destroy', $user) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin hapus user ini?')">
+                                <form action="{{ route('users.destroy', $user) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-sm btn-danger p-2"><i data-feather="trash" width="16" height="16"></i></button>
+                                    <button type="button" class="btn btn-sm btn-danger p-2 btn-delete" data-confirm="Yakin hapus user ini?"><i data-feather="trash" width="16" height="16"></i></button>
                                 </form>
                             </td>
                         </tr>

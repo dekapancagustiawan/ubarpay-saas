@@ -66,10 +66,10 @@
                             </td> --}}
                             <td>
                             <a href="{{ route('supplier.edit', $supplier) }}" class="btn btn-sm btn-warning p-2"><i data-feather="edit-3" width="16" height="16" class=""></i></a>
-                            <form action="{{ route('supplier.destroy', $supplier) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus supplier ini?')">
+                            <form action="{{ route('supplier.destroy', $supplier) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
-                                <button class="btn btn-sm btn-danger p-2"><i data-feather="trash" width="16" height="16"></i></button>
+                                <button type="button" class="btn btn-sm btn-danger p-2 btn-delete" data-confirm="Hapus supplier ini?"><i data-feather="trash" width="16" height="16"></i></button>
                             </form>
                             </td>
                         </tr>
