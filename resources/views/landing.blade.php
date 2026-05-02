@@ -7,11 +7,6 @@
                   <div class="col-md-5 py-md-5 text-center text-md-start mb-3">
                       <h1 class="mt-md-3 mb-3 display-5 font-weight-bold" style="color: #00bf63;">{{ $profile->name ?? 'UbarPay' }}</h1>
                       <p class="lh-lg" style="font-size: large;">{{ $profile->description ?? 'Kelola Apotek Jadi Mudah,Pelayanan Apotek Maksimal, Bisnis Apotek Makin Tumbuh.' }}</p>
-                      <a href="{{ route('login') }}" title="" class="btn btn-primary mt-3 py-md-3 px-md-4 rounded-pill">
-                          Mulai Sekarang
-                          <i data-feather="arrow-right" width="16" height="16" class="ms-2"></i>
-                      </a>
-                      <a href="#service" title="" class="btn btn-outline-primary mt-3 ms-2 py-md-3 px-md-4 rounded-pill">Agendakan Demo</a>
                   </div>
                   <div class="col-md-5 ms-auto">
                       @if(isset($profile) && $profile->hero_image)
