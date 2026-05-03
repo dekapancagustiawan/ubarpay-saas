@@ -71,3 +71,26 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        @if(session('print_url'))
+            Swal.fire({
+                title: 'Transaksi Berhasil!',
+                text: 'Apakah Anda ingin mencetak struk?',
+                icon: 'success',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Cetak!',
+                cancelButtonText: 'Tutup'
+            }).then((result) => {
+                if (result.value) {
+                    window.open("{{ session('print_url') }}", "_blank");
+                }
+            });
+        @endif
+    });
+</script>
+@endpush

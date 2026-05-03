@@ -143,7 +143,22 @@
                         </template>
                     </div>
 
-                    <h4 class="text-primary" x-text="formatRupiah(totalHarga)"></h4>
+                    <div class="card bg-light border-0 mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Total Item:</span>
+                                <strong x-text="totalItems"></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Total Qty:</span>
+                                <strong x-text="totalQty"></strong>
+                            </div>
+                            <div class="d-flex justify-content-between h4 text-primary">
+                                <span>Total Harga:</span>
+                                <strong x-text="formatRupiah(totalHarga)"></strong>
+                            </div>
+                        </div>
+                    </div>
 
                     {{-- FORM --}}
                     <form action="{{ route('transaksi-obat.store') }}" method="POST" @submit.prevent="submitTransaction">
@@ -156,27 +171,46 @@
                         <input type="hidden" name="customer_alamat" x-model="customerFound?.alamat">
 
                         {{-- METODE PEMBAYARAN --}}
-                        <div class="mb-3">
-                            <label>Metode Pembayaran</label>
-                            <select class="form-select" x-model="metodePembayaran">
-                                <option value="">-- Pilih --</option>
-                                @foreach($metodePembayaran as $m)
-                                    <option value="{{ $m->id }}">{{ $m->nama }}</option>
-                                @endforeach
-                            </select>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small">Metode Pembayaran</label>
+                                <select class="form-select" x-model="metodePembayaran">
+                                    <option value="">-- Pilih --</option>
+                                    @foreach($metodePembayaran as $m)
+                                        <option value="{{ $m->id }}">{{ $m->nama }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <template x-if="metodePembayaran == debitId">
+                                <div class="col-md-6">
+                                    <label class="form-label small">No Kartu</label>
+                                    <input class="form-control" placeholder="No Kartu" x-model="noKartu">
+                                </div>
+                            </template>
                         </div>
 
-                        <template x-if="metodePembayaran == debitId">
-                            <input class="form-control mb-3"
-                                   placeholder="No Kartu"
-                                   x-model="noKartu">
+                        {{-- PEMBAYARAN TUNAI --}}
+                        <template x-if="metodePembayaran == cashId">
+                            <div class="mb-3">
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Bayar (Cash)</label>
+                                        <input type="number" class="form-control" x-model.number="bayar" @input="calculateChange">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Kembalian</label>
+                                        <input type="text" class="form-control bg-white" readonly :value="formatRupiah(kembalian)">
+                                    </div>
+                                </div>
+                            </div>
                         </template>
 
                         <input type="hidden" name="metode_pembayaran_id" x-model="metodePembayaran">
                         <input type="hidden" name="no_kartu" x-model="noKartu">
 
-                        <button type="submit" class="btn btn-primary w-100">
-                            Simpan
+                        <button type="submit" class="btn btn-primary w-100 py-2 shadow-sm" :disabled="loading">
+                            <span x-show="!loading">💾 Simpan & Cetak Struk</span>
+                            <span x-show="loading">⏳ Memproses...</span>
                         </button>
                     </form>
 
@@ -217,6 +251,8 @@ return{
     searchQuery:'',
     items:[],
     totalHarga:0,
+    totalItems:0,
+    totalQty:0,
 
     customerName:'',
     customerPhone:'',
@@ -228,7 +264,11 @@ return{
 
     metodePembayaran:'',
     noKartu:'',
+    bayar:0,
+    kembalian:0,
+    loading:false,
     debitId: {{ $metodePembayaran->where('nama','Debit')->first()->id ?? 'null' }},
+    cashId: {{ $metodePembayaran->where('nama','Tunai')->first()->id ?? 'null' }},
 
     get filteredObats(){
         return this.allObats.filter(o =>
@@ -263,6 +303,17 @@ return{
 
     updateTotal(){
         this.totalHarga=this.items.reduce((s,i)=>s+(i.harga*i.jumlah),0);
+        this.totalItems=this.items.length;
+        this.totalQty=this.items.reduce((s,i)=>s+parseInt(i.jumlah),0);
+        this.calculateChange();
+    },
+
+    calculateChange(){
+        if(this.metodePembayaran == this.cashId){
+            this.kembalian = Math.max(0, this.bayar - this.totalHarga);
+        } else {
+            this.kembalian = 0;
+        }
     },
 
     formatRupiah(n){
@@ -311,6 +362,10 @@ return{
         if(this.metodePembayaran==this.debitId && !this.noKartu){
             return alert('Isi no kartu!');
         }
+        if(this.metodePembayaran==this.cashId && this.bayar < this.totalHarga){
+            return alert('Uang bayar kurang!');
+        }
+        this.loading = true;
         this.$root.querySelector('form').submit();
     }
 }}

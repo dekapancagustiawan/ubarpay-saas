@@ -397,6 +397,7 @@
     @yield('script')
 
     @stack('module-scripts')
+    @stack('scripts')
 </body>
 
 </html>
