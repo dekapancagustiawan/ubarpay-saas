@@ -55,7 +55,12 @@
                                 <td>{{ $menuItem->route }}</td>
                                 <td>{{ $menuItem->parent?->title ?? '-' }}</td>
                                 <td>{{ $menuItem->order }}</td>
-                                <td><i class="{{ $menuItem->icon }}"></i> {{ $menuItem->icon }}</td>
+                                <td>
+                                    @if($menuItem->icon)
+                                        <i data-feather="{{ $menuItem->icon }}" width="16" height="16"></i>
+                                    @endif
+                                    <span class="ms-1">{{ $menuItem->icon }}</span>
+                                </td>
                                 <td>
                                     <a href="{{ route('menus.edit', $menuItem->id) }}" class="btn btn-warning btn-sm p-2">
                                         <i data-feather="edit-3" width="16" height="16" class=""></i>
