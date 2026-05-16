@@ -172,7 +172,7 @@
 
                         {{-- METODE PEMBAYARAN --}}
                         <div class="row g-2 mb-3">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <label class="form-label small">Metode Pembayaran</label>
                                 <select class="form-select" x-model="metodePembayaran">
                                     <option value="">-- Pilih --</option>
