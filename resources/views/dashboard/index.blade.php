@@ -127,15 +127,15 @@
     {{-- Grafik Aktivitas Penjualan Hari Ini --}}
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header border-0 pb-0 d-flex justify-content-between align-items-center">
+            <div class="card-header border-0 pb-2 d-flex justify-content-between align-items-start">
                 <div>
-                    <h5 class="card-title mb-0">
+                    <h5 class="card-title mb-1">
                         <i data-feather="activity" class="me-2 text-primary" style="width:18px;height:18px"></i>
                         Aktivitas Penjualan Hari Ini
                     </h5>
-                    <small class="text-muted">{{ \Carbon\Carbon::today()->format('d M Y') }}</small>
+                    <div class="text-muted" style="font-size:.78rem;padding-left:2px">{{ \Carbon\Carbon::today()->translatedFormat('l, d F Y') }}</div>
                 </div>
-                <span class="badge bg-primary-lt">Per Jam</span>
+                <span class="badge bg-primary-lt ms-2">Per Jam</span>
             </div>
             <div class="card-body">
                 <canvas id="chartAktivitasHariIni" height="110"></canvas>
@@ -146,12 +146,12 @@
     {{-- Top 5 Obat Terlaris --}}
     <div class="col-lg-4">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header border-0 pb-0">
-                <h5 class="card-title mb-0">
+            <div class="card-header border-0 pb-2">
+                <h5 class="card-title mb-1">
                     <i data-feather="award" class="me-2 text-warning" style="width:18px;height:18px"></i>
                     Top 5 Obat Terlaris
                 </h5>
-                <small class="text-muted">Hari ini</small>
+                <div class="text-muted" style="font-size:.78rem;padding-left:2px">{{ \Carbon\Carbon::today()->translatedFormat('l, d F Y') }}</div>
             </div>
             <div class="card-body p-0">
                 @if($top5ObatTerlaris->isEmpty())
@@ -167,7 +167,7 @@
                                 <div class="db-rank db-rank-{{ $i+1 }}">{{ $i+1 }}</div>
                                 <div class="flex-grow-1 min-w-0">
                                     <div class="fw-semibold text-truncate" style="max-width:160px">{{ $item->obat }}</div>
-                                    <small class="text-muted">{{ number_format($item->qty) }} unit</small>
+                                    <div style="font-size:.75rem;color:#6b7280;margin-top:1px">{{ number_format($item->qty) }} unit terjual</div>
                                 </div>
                                 <div class="text-end">
                                     <div class="fw-bold text-success" style="font-size:.85rem">
@@ -192,15 +192,15 @@
 
     {{-- Rincian Pembayaran by Metode --}}
     <div class="col-lg-5">
-        <div class="card border-0 shadow-sm h-100">
+        <div class="card border-0 shadow-sm" style="height:350px">
             <div class="card-header border-0 pb-0">
                 <h5 class="card-title mb-0">
                     <i data-feather="credit-card" class="me-2 text-success" style="width:18px;height:18px"></i>
                     Rincian Pembayaran
                 </h5>
-                <small class="text-muted">Per metode pembayaran hari ini</small>
+                <div class="card-subtitle text-muted mt-1">Per metode pembayaran hari ini</div>
             </div>
-            <div class="card-body">
+            <div class="card-body d-flex flex-column" style="overflow-y:auto">
                 @if($rincianPembayaran->isEmpty())
                     <div class="text-center text-muted py-4">
                         <i data-feather="credit-card" style="width:36px;height:36px;opacity:.3"></i>
@@ -211,7 +211,9 @@
                         $totalBayar = $rincianPembayaran->sum('total');
                         $payColors = ['#4F46E5','#059669','#D97706','#DB2777','#0891B2','#7C3AED'];
                     @endphp
-                    <canvas id="chartPembayaran" height="200"></canvas>
+                    <div style="max-height:160px;flex-shrink:0">
+                        <canvas id="chartPembayaran"></canvas>
+                    </div>
                     <ul class="list-unstyled mt-3 mb-0">
                         @foreach($rincianPembayaran as $i => $p)
                         <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
