@@ -1,16 +1,13 @@
 @extends('layouts.app')
+
+@section('title', 'Dashboard')
+
 @section('nav')
 <div class="row align-items-center">
     <div class="col">
-        <!-- Page pre-title -->
-        <div class="page-pretitle">
-            UbarPay
-        </div>
-        <h2 class="page-title">
-            Dashboard
-        </h2>
+        <div class="page-pretitle">UbarPay</div>
+        <h2 class="page-title">Dashboard</h2>
     </div>
-    <!-- Page title actions -->
     <div class="col-auto ms-auto d-print-none">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb bg-transparent p-0 mt-1 mb-0">
@@ -22,367 +19,499 @@
 </div>
 @endsection
 
-
 @section('content')
-<div class="container">
-    <div class="card shadow-sm border-0">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="mb-4">📊 Dashboard Ringkasan</h3>
-        </div>
 
-        <div class="card-body">
-            <div class="row text-center">
-                <div class="col-md-3 mb-3">
-                    <div class="card shadow-sm bg-success text-white card-clickable" data-toggle="modal" data-target="#itemModal">
-                        <div class="card-body text-center">
-                            <h5>Total Item</h5>
-                            <h3>{{ $totalObat }}</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-3">
-                    <div class="card shadow-sm bg-success text-white card-clickable" data-toggle="modal" data-target="#stokModal">
-                        <div class="card-body text-center">
-                            <h5>Total Stok</h5>
-                            <h3>{{ $totalStok }}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="card shadow-sm bg-success text-white card-clickable" data-toggle="modal" data-target="#customerModal">
-                        <div class="card-body text-center">
-                            <h5>Customer</h5>
-                            <h3>{{ $totalCustomer }}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="card shadow-sm bg-success text-white card-clickable" data-toggle="modal" data-target="#transaksiModal">
-                        <div class="card-body text-center">
-                            <h5>Transaksi Hari Ini</h5>
-                            <h3>{{ $totalTransaksiHariIni }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <form method="GET" class="row g-3 mb-4">
-                <div class="col-md-4">
-                    <label>Dari Tanggal</label>
-                    <input type="date" name="tanggal_mulai" value="{{ $tanggalMulai }}" class="form-control">
-                </div>
-
-                <div class="col-md-4">
-                    <label>Sampai Tanggal</label>
-                    <input type="date" name="tanggal_selesai" value="{{ $tanggalSelesai }}" class="form-control">
-                </div>
-
-                <div class="col-md-4 d-flex align-items-end">
-                    <button class="btn btn-primary w-100">Filter</button>
-                </div>
-            </form>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <h5 class="mt-5">📈 Grafik Penjualan</h5>
-                    <canvas id="chartPenjualan" height="100"></canvas>
-                </div>
-                <div class="col-md-6">
-                    <h5 class="mt-5">📈 Grafik Pembelian</h5>
-                    <canvas id="chartPembelian" class="mt-4" height="80"></canvas>
-                </div>
-
-            </div>
-
-            <div class="row">
-                <!-- Grafik Harian -->
-                <div class="col-md-12 mb-4">
-                    <h5>Pendapatan Harian (7 Hari)</h5>
-                    <canvas id="chartHarian" height="100"></canvas>
-                </div>
-
-                <!-- Grafik Bulanan -->
-                <div class="col-md-12 mb-4">
-                    <h5>Pendapatan Bulanan (12 Bulan)</h5>
-                    <canvas id="chartBulanan" height="100"></canvas>
-                </div>
-
-                <!-- Grafik Per Obat -->
-                <div class="col-md-12 mb-4">
-                    <h5>Pendapatan Per Obat (Top 10)</h5>
-                    <canvas id="chartObat" height="100"></canvas>
-                </div>
-            </div>
-        
-            <div class="row mt-5">
-                <div class="col-md-6">
-                    <h5 class="text-danger">⚠️ Stok Menipis</h5>
-                    <ul class="list-group">
-                        @forelse ($stokMenipis as $stok)
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>{{ $stok->obat->nama }} ({{ $stok->jumlah }} stok)</span>
-                                <small class="text-muted">Batch: {{ $stok->batch }}</small>
-                            </li>
-                        @empty
-                            <li class="list-group-item text-muted">Tidak ada stok menipis</li>
-                        @endforelse
-                    </ul>
-                </div>
-                <div class="col-md-6">
-                    <h5 class="text-warning">⏰ Obat Akan Kadaluarsa (≤ 30 hari)</h5>
-                    <ul class="list-group">
-                        @forelse ($kadaluarsa as $stok)
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>{{ $stok->obat->nama }}</span>
-                                <small>{{ \Carbon\Carbon::parse($stok->tanggal_kadaluarsa)->format('d M Y') }}</small>
-                            </li>
-                        @empty
-                            <li class="list-group-item text-muted">Tidak ada yang akan kadaluarsa</li>
-                        @endforelse
-                    </ul>
-                </div>
+{{-- ══════════════════════════════════════════════════════════════════
+     SELAMAT DATANG
+══════════════════════════════════════════════════════════════════ --}}
+<div class="db-welcome mb-4">
+    <div class="db-welcome-inner">
+        <div>
+            <div class="db-welcome-label">Selamat Datang,</div>
+            <div class="db-welcome-name">{{ Auth::user()->name }} 👋</div>
+            <div class="db-welcome-sub">
+                <i data-feather="calendar" style="width:13px;height:13px;margin-top:-2px;"></i>
+                {{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }} &nbsp;·&nbsp;
+                <i data-feather="clock" style="width:13px;height:13px;margin-top:-2px;"></i>
+                <span id="liveClock">--:--</span>
             </div>
         </div>
-    </div>
-
-    <div class="modal fade" id="itemModal" tabindex="-1" role="dialog" aria-labelledby="itemModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="itemModalLabel">Data Item</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered nowrap" style="width:100%">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Produk</th>
-                                    <th>Harga</th>
-                                    <th>Deskripsi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($list['obats'] as $obat)
-                                    <tr>
-                                        <td>{{ $obat->kode.' - '.$obat->nama }}<br><p class="text-muted">{{ $obat->kategori->nama }}<br>{{ $obat->jenis }}</p></td>
-                                        <td>Rp {{ number_format($obat->harga, 0, ',', '.') }}</td>
-                                        <td>{{ $obat->deskripsi }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="stokModal" tabindex="-1" role="dialog" aria-labelledby="stokModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="stokModalLabel">Data Stok</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered nowrap" style="width:100%">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Nama Produk</th>
-                                    <th>Batch</th>
-                                    <th>Tanggal Kadaluarsa</th>
-                                    <th>Jumlah</th>
-                                    <th>Supllier</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($list['stoks'] as $stok)
-                                    <tr>
-                                        <td>{{ $stok->nama_obat }}</td>
-                                        <td>{{ $stok->baych }}</td>
-                                        <td>{{ $stok->tanggal_kadaluarsa }}</td>
-                                        <td>{{ $stok->jumlah }}</td>
-                                        <td>{{ $stok->nama_supplier }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="customerModal" tabindex="-1" role="dialog" aria-labelledby="customerModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="customerModalLabel">Data Customer</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered nowrap" style="width:100%">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Nama</th>
-                                    <th>Alamat</th>
-                                    <th>No HP</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($list['customers'] as $customer)
-                                    <tr>
-                                        <td>{{ $customer->nama }}</td>
-                                        <td>{{ $customer->alamat }}</td>
-                                        <td>{{ $customer->no_telp }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="modal fade" id="transaksiModal" tabindex="-1" role="dialog" aria-labelledby="transaksiModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="transaksiModalLabel">Data Transaksi</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered nowrap" style="width:100%">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Nama Produk</th>
-                                    <th>Jumlah</th>
-                                    <th>Harga Satuan</th>
-                                    <th>Total Harga</th>
-                                    <th>Metode Pembayaran</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($list['transaksi_hari_ini'] as $transaksi)
-                                    <tr>
-                                        <td>{{ $transaksi->nama }}</td>
-                                        <td>{{ $transaksi->jumlah }}</td>
-                                        <td>{{ $transaksi->harga_satuan }}</td>
-                                        <td>{{ $transaksi->total_harga }}</td>
-                                        <td>{{ $transaksi->nama_metode }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-                </div>
-            </div>
+        <div class="db-welcome-badge">
+            <span>{{ Auth::user()->role->name }}</span>
         </div>
     </div>
 </div>
 
-<style>
-    .card-clickable {
-        cursor: pointer;
-        transition: 0.2s ease;
-    }
+{{-- ══════════════════════════════════════════════════════════════════
+     SHORTCUT MENU
+══════════════════════════════════════════════════════════════════ --}}
+<div class="row g-3 mb-4">
+    @php
+    $shortcuts = [
+        ['label'=>'POS',        'icon'=>'shopping-cart', 'color'=>'#4F46E5', 'bg'=>'#EEF2FF', 'route'=>'stok.keluar'],
+        ['label'=>'Pemesanan',  'icon'=>'file-text',     'color'=>'#0891B2', 'bg'=>'#ECFEFF', 'route'=>'transaksi.index'],
+        ['label'=>'Pelanggan',  'icon'=>'users',         'color'=>'#059669', 'bg'=>'#ECFDF5', 'route'=>'customers.index'],
+        ['label'=>'Produk',     'icon'=>'package',       'color'=>'#D97706', 'bg'=>'#FFFBEB', 'route'=>'obat.index'],
+        ['label'=>'Stok',       'icon'=>'archive',       'color'=>'#7C3AED', 'bg'=>'#F5F3FF', 'route'=>'stok.index'],
+        ['label'=>'Analitik',   'icon'=>'bar-chart-2',   'color'=>'#DB2777', 'bg'=>'#FDF2F8', 'route'=>'laporan.penjualan'],
+    ];
+    @endphp
+    @foreach($shortcuts as $sc)
+    <div class="col-6 col-sm-4 col-lg-2">
+        <a href="{{ route($sc['route']) }}" class="db-shortcut" style="--sc-color:{{ $sc['color'] }};--sc-bg:{{ $sc['bg'] }}">
+            <div class="db-shortcut-icon">
+                <i data-feather="{{ $sc['icon'] }}"></i>
+            </div>
+            <div class="db-shortcut-label">{{ $sc['label'] }}</div>
+        </a>
+    </div>
+    @endforeach
+</div>
 
-    .card-clickable:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.25);
-        opacity: 0.95;
-    }
+{{-- ══════════════════════════════════════════════════════════════════
+     4 CARD TREND
+══════════════════════════════════════════════════════════════════ --}}
+<div class="row g-3 mb-4">
+
+    {{-- Pendapatan Hari Ini --}}
+    <div class="col-sm-6 col-xl-3">
+        <div class="db-kpi-card" style="--kpi-color:#4F46E5;--kpi-bg:linear-gradient(135deg,#4F46E5,#7C3AED)">
+            <div class="db-kpi-icon"><i data-feather="dollar-sign"></i></div>
+            <div class="db-kpi-label">Pendapatan Hari Ini</div>
+            <div class="db-kpi-value">Rp {{ number_format($pendapatanHariIni,0,',','.') }}</div>
+            <div class="db-kpi-sub">{{ $totalTransaksiHariIni }} transaksi hari ini</div>
+        </div>
+    </div>
+
+    {{-- Obat Kadaluarsa --}}
+    <div class="col-sm-6 col-xl-3">
+        <div class="db-kpi-card" style="--kpi-color:#DC2626;--kpi-bg:linear-gradient(135deg,#DC2626,#EF4444)">
+            <div class="db-kpi-icon"><i data-feather="alert-triangle"></i></div>
+            <div class="db-kpi-label">Obat Kadaluarsa</div>
+            <div class="db-kpi-value">{{ $jumlahKadaluarsa }} <span style="font-size:1rem">item</span></div>
+            <div class="db-kpi-sub">Kedaluwarsa ≤ 30 hari ke depan</div>
+        </div>
+    </div>
+
+    {{-- Obat Terlaris --}}
+    <div class="col-sm-6 col-xl-3">
+        <div class="db-kpi-card" style="--kpi-color:#059669;--kpi-bg:linear-gradient(135deg,#059669,#10B981)">
+            <div class="db-kpi-icon"><i data-feather="trending-up"></i></div>
+            <div class="db-kpi-label">Obat Terlaris Hari Ini</div>
+            <div class="db-kpi-value" style="font-size:1.25rem;line-height:1.3">
+                {{ $obatTerlaris ? \Illuminate\Support\Str::limit($obatTerlaris->obat, 18) : '—' }}
+            </div>
+            <div class="db-kpi-sub">
+                {{ $obatTerlaris ? $obatTerlaris->qty.' unit terjual' : 'Belum ada transaksi' }}
+            </div>
+        </div>
+    </div>
+
+    {{-- Rata-rata Pesanan --}}
+    <div class="col-sm-6 col-xl-3">
+        <div class="db-kpi-card" style="--kpi-color:#D97706;--kpi-bg:linear-gradient(135deg,#D97706,#F59E0B)">
+            <div class="db-kpi-icon"><i data-feather="clipboard"></i></div>
+            <div class="db-kpi-label">Rata-rata Pesanan</div>
+            <div class="db-kpi-value">{{ number_format($rataRataPesanan, 1) }} <span style="font-size:1rem">/hari</span></div>
+            <div class="db-kpi-sub">Rata-rata 7 hari terakhir</div>
+        </div>
+    </div>
+
+</div>
+
+{{-- ══════════════════════════════════════════════════════════════════
+     ROW: GRAFIK AKTIVITAS + RINGKASAN TOP 5 OBAT
+══════════════════════════════════════════════════════════════════ --}}
+<div class="row g-3 mb-4">
+
+    {{-- Grafik Aktivitas Penjualan Hari Ini --}}
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header border-0 pb-0 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="card-title mb-0">
+                        <i data-feather="activity" class="me-2 text-primary" style="width:18px;height:18px"></i>
+                        Aktivitas Penjualan Hari Ini
+                    </h5>
+                    <small class="text-muted">{{ \Carbon\Carbon::today()->format('d M Y') }}</small>
+                </div>
+                <span class="badge bg-primary-lt">Per Jam</span>
+            </div>
+            <div class="card-body">
+                <canvas id="chartAktivitasHariIni" height="110"></canvas>
+            </div>
+        </div>
+    </div>
+
+    {{-- Top 5 Obat Terlaris --}}
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header border-0 pb-0">
+                <h5 class="card-title mb-0">
+                    <i data-feather="award" class="me-2 text-warning" style="width:18px;height:18px"></i>
+                    Top 5 Obat Terlaris
+                </h5>
+                <small class="text-muted">Hari ini</small>
+            </div>
+            <div class="card-body p-0">
+                @if($top5ObatTerlaris->isEmpty())
+                    <div class="text-center text-muted py-5">
+                        <i data-feather="inbox" style="width:40px;height:40px;opacity:.3"></i>
+                        <p class="mt-2 mb-0">Belum ada transaksi hari ini</p>
+                    </div>
+                @else
+                    <ul class="list-group list-group-flush">
+                        @foreach($top5ObatTerlaris as $i => $item)
+                        <li class="list-group-item px-4 py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="db-rank db-rank-{{ $i+1 }}">{{ $i+1 }}</div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-semibold text-truncate" style="max-width:160px">{{ $item->obat }}</div>
+                                    <small class="text-muted">{{ number_format($item->qty) }} unit</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold text-success" style="font-size:.85rem">
+                                        Rp {{ number_format($item->total,0,',','.') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{{-- ══════════════════════════════════════════════════════════════════
+     ROW: RINCIAN PEMBAYARAN + STOK ALERT
+══════════════════════════════════════════════════════════════════ --}}
+<div class="row g-3 mb-4">
+
+    {{-- Rincian Pembayaran by Metode --}}
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header border-0 pb-0">
+                <h5 class="card-title mb-0">
+                    <i data-feather="credit-card" class="me-2 text-success" style="width:18px;height:18px"></i>
+                    Rincian Pembayaran
+                </h5>
+                <small class="text-muted">Per metode pembayaran hari ini</small>
+            </div>
+            <div class="card-body">
+                @if($rincianPembayaran->isEmpty())
+                    <div class="text-center text-muted py-4">
+                        <i data-feather="credit-card" style="width:36px;height:36px;opacity:.3"></i>
+                        <p class="mt-2 mb-0">Belum ada transaksi hari ini</p>
+                    </div>
+                @else
+                    @php
+                        $totalBayar = $rincianPembayaran->sum('total');
+                        $payColors = ['#4F46E5','#059669','#D97706','#DB2777','#0891B2','#7C3AED'];
+                    @endphp
+                    <canvas id="chartPembayaran" height="200"></canvas>
+                    <ul class="list-unstyled mt-3 mb-0">
+                        @foreach($rincianPembayaran as $i => $p)
+                        <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="db-dot" style="background:{{ $payColors[$i % count($payColors)] }}"></span>
+                                <span class="fw-semibold">{{ $p->metode }}</span>
+                                <span class="badge bg-secondary-lt text-secondary ms-1">{{ $p->jumlah_transaksi }}x</span>
+                            </div>
+                            <span class="text-success fw-bold">Rp {{ number_format($p->total,0,',','.') }}</span>
+                        </li>
+                        @endforeach
+                        <li class="d-flex justify-content-between pt-2">
+                            <span class="fw-bold">Total</span>
+                            <span class="fw-bold text-primary">Rp {{ number_format($totalBayar,0,',','.') }}</span>
+                        </li>
+                    </ul>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    {{-- Stok Alert: Menipis & Kadaluarsa --}}
+    <div class="col-lg-7">
+        <div class="row g-3 h-100">
+            <div class="col-12 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header border-0 pb-0">
+                        <h5 class="card-title mb-0">
+                            <i data-feather="alert-circle" class="me-2 text-danger" style="width:18px;height:18px"></i>
+                            Stok Menipis
+                        </h5>
+                    </div>
+                    <div class="card-body p-0" style="max-height:280px;overflow-y:auto">
+                        <ul class="list-group list-group-flush">
+                            @forelse($stokMenipis as $stok)
+                            <li class="list-group-item px-3 py-2">
+                                <div class="fw-semibold" style="font-size:.875rem">{{ $stok->obat->nama }}</div>
+                                <div class="d-flex justify-content-between mt-1">
+                                    <small class="text-muted">Batch: {{ $stok->batch }}</small>
+                                    <span class="badge bg-danger-lt text-danger">{{ $stok->jumlah }} stok</span>
+                                </div>
+                            </li>
+                            @empty
+                            <li class="list-group-item text-muted text-center py-4">
+                                <i data-feather="check-circle" class="text-success" style="width:20px;height:20px"></i>
+                                <br><small>Stok aman</small>
+                            </li>
+                            @endforelse
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header border-0 pb-0">
+                        <h5 class="card-title mb-0">
+                            <i data-feather="clock" class="me-2 text-warning" style="width:18px;height:18px"></i>
+                            Mendekati Kadaluarsa
+                        </h5>
+                    </div>
+                    <div class="card-body p-0" style="max-height:280px;overflow-y:auto">
+                        <ul class="list-group list-group-flush">
+                            @forelse($kadaluarsa as $stok)
+                            <li class="list-group-item px-3 py-2">
+                                <div class="fw-semibold" style="font-size:.875rem">{{ $stok->obat->nama }}</div>
+                                <div class="d-flex justify-content-between mt-1">
+                                    <small class="text-muted">Exp:</small>
+                                    <span class="badge bg-warning-lt text-warning">
+                                        {{ \Carbon\Carbon::parse($stok->tanggal_kadaluarsa)->format('d M Y') }}
+                                    </span>
+                                </div>
+                            </li>
+                            @empty
+                            <li class="list-group-item text-muted text-center py-4">
+                                <i data-feather="check-circle" class="text-success" style="width:20px;height:20px"></i>
+                                <br><small>Tidak ada yang kadaluarsa</small>
+                            </li>
+                            @endforelse
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{{-- ══════════════════════════════════════════════════════════════════
+     STYLES
+══════════════════════════════════════════════════════════════════ --}}
+<style>
+/* Welcome Banner */
+.db-welcome {
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.db-welcome::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+}
+.db-welcome::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+}
+.db-welcome-inner { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.db-welcome-label { font-size: .875rem; opacity: .8; margin-bottom: 2px; }
+.db-welcome-name  { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.db-welcome-sub   { font-size: .8rem; opacity: .7; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.db-welcome-badge span {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: .8rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+
+/* Shortcut */
+.db-shortcut {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 1.1rem .5rem;
+    background: #fff;
+    border-radius: 14px;
+    border: 1.5px solid #f1f1f1;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    text-decoration: none !important;
+    transition: transform .18s, box-shadow .18s, border-color .18s;
+    gap: 8px;
+}
+.db-shortcut:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.1);
+    border-color: var(--sc-color);
+}
+.db-shortcut-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--sc-bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sc-color);
+}
+.db-shortcut-icon i { width: 22px; height: 22px; }
+.db-shortcut-label { font-size: .8rem; font-weight: 600; color: #374151; }
+
+/* KPI Cards */
+.db-kpi-card {
+    background: var(--kpi-bg);
+    border-radius: 16px;
+    padding: 1.4rem 1.5rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    transition: transform .18s, box-shadow .18s;
+}
+.db-kpi-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+.db-kpi-card::after {
+    content: ''; position: absolute;
+    right: -20px; bottom: -20px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,.1);
+    border-radius: 50%;
+}
+.db-kpi-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+}
+.db-kpi-icon i { width: 20px; height: 20px; }
+.db-kpi-label { font-size: .78rem; opacity: .85; margin-bottom: 4px; font-weight: 500; }
+.db-kpi-value { font-size: 1.55rem; font-weight: 800; line-height: 1.2; }
+.db-kpi-sub   { font-size: .75rem; opacity: .75; margin-top: 6px; }
+
+/* Rank badges */
+.db-rank {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .75rem; flex-shrink: 0;
+    background: #e5e7eb; color: #6b7280;
+}
+.db-rank-1 { background: #FEF3C7; color: #92400E; }
+.db-rank-2 { background: #F3F4F6; color: #4B5563; }
+.db-rank-3 { background: #FEE2E2; color: #991B1B; }
+
+/* Dot untuk legend pembayaran */
+.db-dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%; flex-shrink: 0;
+}
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{{-- ══════════════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════════════ --}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-    const ctx = document.getElementById('chartPenjualan');
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: {!! json_encode($penjualanHarian->pluck('tanggal')) !!},
-            datasets: [{
-                label: 'Total Penjualan',
-                data: {!! json_encode($penjualanHarian->pluck('total')) !!},
-                borderWidth: 3,
-                tension: 0.3
-            }]
-        }
-    });
+// Live Clock
+function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('liveClock').textContent = h+':'+m+':'+s;
+}
+updateClock();
+setInterval(updateClock, 1000);
 
-    // PEMBELIAN
-    new Chart(document.getElementById('chartPembelian'), {
-        type: 'line',
-        data: {
-            labels: {!! json_encode($pembelianHarian->pluck('tanggal')) !!},
-            datasets: [{
-                label: 'Total Pembelian',
-                data: {!! json_encode($pembelianHarian->pluck('total')) !!},
-                borderWidth: 3,
-                tension: 0.3
-            }]
-        }
-    });
+// ── Grafik Aktivitas Per Jam ────────────────────────────────────
+const labelsJam = {!! json_encode($labelsJam) !!};
+const dataJam   = {!! json_encode($dataJam) !!};
 
-    // PENDAPATAN
-    new Chart(document.getElementById('chartHarian'), {
-        type: 'line',
-        data: {
-            labels: {!! json_encode($labelsHarian) !!},
-            datasets: [{
-                label: 'Pendapatan',
-                data: {!! json_encode($dataHarian) !!},
-                borderWidth: 2,
-                tension: 0.3,
-                borderColor: '#4F46E5',
-                pointBackgroundColor: '#4F46E5',
-                fill: false,
-            }]
+new Chart(document.getElementById('chartAktivitasHariIni'), {
+    type: 'line',
+    data: {
+        labels: labelsJam,
+        datasets: [{
+            label: 'Penjualan (Rp)',
+            data: dataJam,
+            borderColor: '#4F46E5',
+            backgroundColor: 'rgba(79,70,229,.12)',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#4F46E5',
+            pointRadius: 4,
+            pointHoverRadius: 7,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: ctx => 'Rp ' + Number(ctx.parsed.y).toLocaleString('id-ID')
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: v => 'Rp ' + (v >= 1000000 ? (v/1000000).toFixed(1)+'jt' : (v >= 1000 ? (v/1000).toFixed(0)+'rb' : v))
+                },
+                grid: { color: 'rgba(0,0,0,.05)' }
+            },
+            x: { grid: { display: false } }
         }
-    });
+    }
+});
 
-    new Chart(document.getElementById('chartBulanan'), {
-        type: 'line',
-        data: {
-            labels: {!! json_encode($labelsBulanan) !!},
-            datasets: [{
-                label: 'Pendapatan',
-                data: {!! json_encode($dataBulanan) !!},
-                borderWidth: 2,
-                tension: 0.3,
-                borderColor: '#10B981',
-                pointBackgroundColor: '#10B981',
-                fill: false,
-            }]
-        }
-    });
+// ── Grafik Pembayaran (Doughnut) ────────────────────────────────
+@if($rincianPembayaran->isNotEmpty())
+const payLabels = {!! json_encode($rincianPembayaran->pluck('metode')) !!};
+const payData   = {!! json_encode($rincianPembayaran->pluck('total')) !!};
+const payColors = ['#4F46E5','#059669','#D97706','#DB2777','#0891B2','#7C3AED'];
 
-    new Chart(document.getElementById('chartObat'), {
-        type: 'bar',
-        data: {
-            labels: {!! json_encode($labelsObat) !!},
-            datasets: [{
-                label: 'Pendapatan',
-                data: {!! json_encode($dataObat) !!},
-                borderWidth: 2,
-                tension: 0.3,
-                borderColor: '#F59E0B',
-                pointBackgroundColor: '#F59E0B',
-                fill: false,
-            }]
+new Chart(document.getElementById('chartPembayaran'), {
+    type: 'doughnut',
+    data: {
+        labels: payLabels,
+        datasets: [{
+            data: payData,
+            backgroundColor: payColors.slice(0, payLabels.length),
+            borderWidth: 2,
+            borderColor: '#fff',
+            hoverOffset: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: '68%',
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: ctx => ctx.label + ': Rp ' + Number(ctx.parsed).toLocaleString('id-ID')
+                }
+            }
         }
-    });
+    }
+});
+@endif
 </script>
+
 @endsection
