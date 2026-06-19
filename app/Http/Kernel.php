@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'check.role' => \App\Http\Middleware\CheckRolePermission::class,
         'activity' => \App\Http\Middleware\ActivityLogger::class,
+        'active.apotek' => \App\Http\Middleware\SetActiveApotek::class,
     ];
 }

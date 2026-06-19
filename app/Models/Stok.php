@@ -5,9 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+use App\Traits\HasApotek;
+
 class Stok extends Model
 {
-    use HasFactory;
+    use HasFactory, HasApotek;
 
     protected $fillable = [
         'obat_id', 'batch', 'tanggal_kadaluarsa', 'jumlah', 'harga_beli', 'minimum_stok'

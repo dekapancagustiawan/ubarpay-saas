@@ -1,0 +1,9 @@
+Never touch existing POS business logic unless explicitly requested.
+
+Never refactor entire repositories.
+
+Never rename existing database tables.
+
+Never regenerate authentication systems.
+
+Prefer additive changes over destructive changes.

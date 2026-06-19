@@ -7,9 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
+use App\Traits\HasApotek;
+
 class TransaksiObat extends Model
 {
-    use HasFactory;
+    use HasFactory, HasApotek;
 
     protected $fillable = [
         'obat_id', 'stok_id', 'id_transaksi', 'tipe', 'jumlah', 'keterangan', 'user_id', 'harga_satuan', 'total_harga', 'customer_id', 'metode_pembayaran_id', 'no_kartu'
@@ -84,6 +86,7 @@ class TransaksiObat extends Model
                     DB::raw('SUM((t.harga_satuan - o.harga_beli) * t.jumlah) as total')
                 )
                 ->where('t.tipe', 'keluar')
+                ->where('t.apotek_id', app(\App\Services\ApotekContext::class)->getApotekId())
                 ->whereBetween(DB::raw('DATE(t.created_at)'), [$tanggalMulai, $tanggalSelesai])
                 ->groupBy('tanggal')
                 ->orderBy('tanggal', 'ASC')
@@ -103,6 +106,7 @@ class TransaksiObat extends Model
                 DB::raw('SUM((t.harga_satuan - o.harga_beli) * t.jumlah) as total')
             )
             ->where('t.tipe', 'keluar')
+            ->where('t.apotek_id', app(\App\Services\ApotekContext::class)->getApotekId())
             ->where('t.created_at', '>=', Carbon::now()->subMonths(12))
             ->groupBy('bulan')
             ->orderBy('bulan', 'ASC')
@@ -123,6 +127,7 @@ class TransaksiObat extends Model
                 DB::raw('SUM((t.harga_satuan - o.harga_beli) * t.jumlah) as total')
             )
             ->where('t.tipe', 'keluar')
+            ->where('t.apotek_id', app(\App\Services\ApotekContext::class)->getApotekId())
             ->groupBy('obats.nama')
             ->orderBy('total', 'DESC')
             ->limit(10)
@@ -146,6 +151,7 @@ class TransaksiObat extends Model
                 DB::raw('MAX(created_at) as tanggal')
             )
             ->where('tipe', 'keluar')
+            ->where('apotek_id', app(\App\Services\ApotekContext::class)->getApotekId())
             ->groupBy(
                 'id_transaksi',
                 'customer_id',
@@ -168,6 +174,7 @@ class TransaksiObat extends Model
             ->select('metode_pembayaran.nama as nama_metode_pembayaran', 'transaksi_obats.*')
             ->join('metode_pembayaran', 'metode_pembayaran.id', 'transaksi_obats.metode_pembayaran_id')
             ->where('transaksi_obats.id_transaksi', $id_transaksi)
+            ->where('transaksi_obats.apotek_id', app(\App\Services\ApotekContext::class)->getApotekId())
             ->get();
 
             return $items;

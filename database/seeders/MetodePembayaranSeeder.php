@@ -13,10 +13,11 @@ class MetodePembayaranSeeder extends Seeder
      */
     public function run(): void
     {
+        $apotekId = \Illuminate\Support\Facades\DB::table('apoteks')->first()?->id ?? 1;
         DB::table('metode_pembayaran')->insert([
-            ['nama' => 'Cash'],
-            ['nama' => 'Debit'],
-            ['nama' => 'Transfer'],
+            ['nama' => 'Cash', 'apotek_id' => $apotekId],
+            ['nama' => 'Debit', 'apotek_id' => $apotekId],
+            ['nama' => 'Transfer', 'apotek_id' => $apotekId],
         ]);
     }
 }

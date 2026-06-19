@@ -49,6 +49,11 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    public function apoteks()
+    {
+        return $this->belongsToMany(Apotek::class, 'apotek_users')->withTimestamps();
+    }
+
     public function hasPermission($permission)
     {
         if (!$this->role) return false;
