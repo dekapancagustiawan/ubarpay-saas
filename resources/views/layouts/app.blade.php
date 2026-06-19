@@ -119,7 +119,10 @@
                                 });
                             @endphp
                             @if ($menu->is_active)
-                                @if ($menu->children->where('is_active', true)->count() > 0)
+                                @php
+                                    $allowedMenuIds = Auth::user()->role->menus->pluck('id')->toArray();
+                                @endphp
+                                @if ($menu->children->where('is_active', true)->whereIn('id', $allowedMenuIds)->count() > 0)
                                     <li class="nav-item my-1 {{ $childActive ? 'active' : '' }}">
                                         <a class="nav-link nav-link-main accordion-heading {{ $childActive ? '' : 'collapsed' }}" data-target="#menu_{{ $menu->id }}" data-toggle="collapse" aria-expanded="{{ $childActive ? true : false }}">
                                             <span class="nav-link-icon d-md-none d-lg-inline-block me-2">
@@ -131,7 +134,7 @@
                                             </span>
                                         </a>
                                         <ul class="collapse {{ $childActive ? 'show' : '' }}" id="menu_{{ $menu->id }}">
-                                            @foreach ($menu->children as $child)
+                                            @foreach ($menu->children->whereIn('id', $allowedMenuIds) as $child)
                                                 @if ($child->is_active)
                                                     @php
                                                         $link = '#';

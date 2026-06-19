@@ -33,7 +33,7 @@ class GoogleController extends Controller
 
             if (!$user) {
                 // Determine owner role ID for new users if applicable
-                $ownerRole = Role::where('name', 'Admin')->first();
+                $ownerRole = Role::where('name', 'Tenant Admin')->first();
 
                 // Create user
                 $user = User::create([
