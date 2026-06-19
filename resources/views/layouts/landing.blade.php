@@ -5,12 +5,13 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="UbarPay">
+    <meta name="description" content="@yield('meta_description', 'UbarPay')">
     <meta name="author" content="Tim Teknis Ubarpay">
     <meta name="keywords" content="Apotek, Digital, UbarPay">
+    @yield('seo')
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <title>UbarPay</title>
+    <title>@yield('title', 'UbarPay')</title>
 
     {{-- Bootstrap 5 --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">

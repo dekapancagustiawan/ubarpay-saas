@@ -19,7 +19,8 @@ class CompanyProfileController extends Controller
         }
         $galleries = CompanyGallery::all();
         $testimonies = CompanyTestimony::all();
-        return view('company_profile.edit', compact('profile', 'galleries', 'testimonies'));
+        $obats = \App\Models\Obat::all();
+        return view('company_profile.edit', compact('profile', 'galleries', 'testimonies', 'obats'));
     }
 
     public function update(Request $request)
@@ -33,6 +34,13 @@ class CompanyProfileController extends Controller
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'hero_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'map_embed' => 'nullable|string',
+            'tagline' => 'nullable|string|max:255',
+            'operating_hours' => 'nullable|string',
+            'whatsapp_number' => 'nullable|string|max:255',
+            'facebook_url' => 'nullable|string|max:255',
+            'instagram_url' => 'nullable|string|max:255',
+            'featured_products' => 'nullable|array',
+            'is_public' => 'nullable',
         ]);
 
         $profile = CompanyProfile::first();
@@ -46,6 +54,13 @@ class CompanyProfileController extends Controller
         $profile->phone = $request->phone;
         $profile->email = $request->email;
         $profile->map_embed = $request->map_embed;
+        $profile->tagline = $request->tagline;
+        $profile->operating_hours = $request->operating_hours;
+        $profile->whatsapp_number = $request->whatsapp_number;
+        $profile->facebook_url = $request->facebook_url;
+        $profile->instagram_url = $request->instagram_url;
+        $profile->featured_products = $request->featured_products;
+        $profile->is_public = $request->has('is_public');
 
         if ($request->hasFile('logo')) {
             if ($profile->logo) {
@@ -129,5 +144,27 @@ class CompanyProfileController extends Controller
         $testimony->delete();
 
         return redirect()->back()->with('success', 'Testimony deleted successfully.');
+    }
+
+    public function showLanding($slug)
+    {
+        $apotek = \App\Models\Apotek::where('slug', $slug)->firstOrFail();
+
+        $profile = CompanyProfile::where('apotek_id', $apotek->id)->first();
+        if (!$profile || !$profile->is_public) {
+            abort(404);
+        }
+
+        $galleries = CompanyGallery::where('apotek_id', $apotek->id)->get();
+        $testimonies = CompanyTestimony::where('apotek_id', $apotek->id)->get();
+        
+        $featured_obats = [];
+        if ($profile->featured_products && is_array($profile->featured_products)) {
+            $featured_obats = \App\Models\Obat::where('apotek_id', $apotek->id)
+                                ->whereIn('id', $profile->featured_products)
+                                ->get();
+        }
+
+        return view('landing', compact('profile', 'galleries', 'testimonies', 'featured_obats', 'apotek'));
     }
 }

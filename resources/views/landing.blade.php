@@ -1,12 +1,29 @@
 @extends('layouts.landing')
 
+@section('title', $profile->name . ($profile->tagline ? ' | ' . $profile->tagline : ''))
+@section('meta_description', Str::limit($profile->description, 150))
+@section('seo')
+    <link rel="canonical" href="{{ url()->current() }}">
+    @if(isset($profile) && $profile->hero_image)
+    <meta property="og:image" content="{{ asset('storage/images/'.$profile->hero_image) }}">
+    @endif
+@endsection
+
 @section('content')
     <header class="bg-wave" id="home">
           <div class="container hero py-4 position-relative">
               <div class="row">
                   <div class="col-md-5 py-md-5 text-center text-md-start mb-3">
                       <h1 class="mt-md-3 mb-3 display-5 font-weight-bold" style="color: #00bf63;">{{ $profile->name ?? 'UbarPay' }}</h1>
+                      @if(isset($profile) && $profile->tagline)
+                          <h4 class="text-secondary mb-3">{{ $profile->tagline }}</h4>
+                      @endif
                       <p class="lh-lg" style="font-size: large;">{{ $profile->description ?? 'Kelola Apotek Jadi Mudah,Pelayanan Apotek Maksimal, Bisnis Apotek Makin Tumbuh.' }}</p>
+                      @if(isset($profile) && $profile->whatsapp_number)
+                          <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $profile->whatsapp_number) }}" target="_blank" class="btn btn-success btn-lg mt-3 rounded-pill shadow-sm">
+                              <i class="bi bi-whatsapp me-2"></i> Hubungi via WhatsApp
+                          </a>
+                      @endif
                   </div>
                   <div class="col-md-5 ms-auto">
                       @if(isset($profile) && $profile->hero_image)
@@ -62,6 +79,32 @@
             </div>
         </div>
     </section>
+
+    @if(isset($featured_obats) && count($featured_obats) > 0)
+    <section class="py-5" id="products">
+        <div class="container">
+            <h2 class="mb-4 display-6 font-weight-bold section-title text-center">Produk Unggulan</h2>
+            <div class="row justify-content-center">
+                @foreach($featured_obats as $obat)
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-4">
+                        <div class="card-body text-center py-4 px-4">
+                            <h4 class="mb-2">{{ $obat->nama }}</h4>
+                            <p class="text-muted small mb-2">{{ $obat->kategori->nama ?? 'Umum' }}</p>
+                            @if($obat->deskripsi)
+                                <p class="text-muted small">{{ Str::limit($obat->deskripsi, 60) }}</p>
+                            @endif
+                            <div class="mt-auto">
+                                <h5 class="text-success mb-0">Rp {{ number_format($obat->harga_jual, 0, ',', '.') }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
 
     <section class="py-4 bg-light" id="gallery">
         <div class="container">
@@ -179,15 +222,32 @@
                 </div>
                 <div class="col-md-4">
                     <h2 class="mt-5 mb-4 display-6 font-weight-bold section-title">Hubungi Kami</h2>
-                    <p>Dapatkan bantuan kami jika kalian ingin mengatur peran, izin, dan keamanan sistem dari mana saja dengan menghubungi melalui <b>Tiket Bantuan</b>.</p>
-                    <h4>Informasi Kontak </h4>
+                    <p>Jangan ragu untuk menghubungi kami melalui kontak di bawah ini.</p>
+                    <h4>Informasi Kontak</h4>
                     <p>
                         @if(isset($profile) && $profile->address)
-                        Alamat: {{ $profile->address }} <br>
+                        <i class="bi bi-geo-alt text-success me-2"></i> {{ $profile->address }} <br>
                         @endif
-                        Telpon : {{ $profile->phone ?? '(022) 6667777 / (022) 6667777' }} <br>
-                        Email : {{ $profile->email ?? 'admin@UbarPay.com' }}
+                        <i class="bi bi-telephone text-success me-2"></i> {{ $profile->phone ?? '(022) 6667777' }} <br>
+                        <i class="bi bi-envelope text-success me-2"></i> {{ $profile->email ?? 'admin@UbarPay.com' }}
                     </p>
+                    @if(isset($profile) && $profile->operating_hours)
+                    <div class="mt-3">
+                        <h5 class="mb-2"><i class="bi bi-clock text-success me-2"></i> Jam Operasional</h5>
+                        <p class="text-muted">{!! nl2br(e($profile->operating_hours)) !!}</p>
+                    </div>
+                    @endif
+                    <div class="mt-4">
+                        @if(isset($profile) && $profile->whatsapp_number)
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $profile->whatsapp_number) }}" target="_blank" class="text-success me-3 fs-3"><i class="bi bi-whatsapp"></i></a>
+                        @endif
+                        @if(isset($profile) && $profile->facebook_url)
+                            <a href="{{ $profile->facebook_url }}" target="_blank" class="text-primary me-3 fs-3"><i class="bi bi-facebook"></i></a>
+                        @endif
+                        @if(isset($profile) && $profile->instagram_url)
+                            <a href="{{ $profile->instagram_url }}" target="_blank" class="text-danger fs-3"><i class="bi bi-instagram"></i></a>
+                        @endif
+                    </div>
                 </div>
                 <div class="col-md-4">
                     <h2 class="mt-5 mb-4 display-6 font-weight-bold section-title">Tautan Lainnya</h2>

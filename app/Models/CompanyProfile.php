@@ -19,5 +19,18 @@ class CompanyProfile extends Model
         'email',
         'logo',
         'hero_image',
+        'map_embed',
+        'is_public',
+        'tagline',
+        'operating_hours',
+        'whatsapp_number',
+        'facebook_url',
+        'instagram_url',
+        'featured_products'
+    ];
+
+    protected $casts = [
+        'is_public' => 'boolean',
+        'featured_products' => 'array',
     ];
 }

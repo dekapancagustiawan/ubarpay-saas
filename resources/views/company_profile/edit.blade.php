@@ -72,6 +72,43 @@
                                     <label class="form-label">Google Maps Embed (URL src iframe)</label>
                                     <textarea name="map_embed" class="form-control" rows="4" placeholder="Masukkan URL src iframe dari Google Maps">{{ old('map_embed', $profile->map_embed) }}</textarea>
                                 </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tagline (Slogan)</label>
+                                    <input type="text" name="tagline" class="form-control" value="{{ old('tagline', $profile->tagline) }}" placeholder="Contoh: Apotek Terpercaya Keluarga Anda">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Jam Operasional</label>
+                                    <textarea name="operating_hours" class="form-control" rows="2" placeholder="Contoh: Senin - Minggu (08:00 - 22:00)">{{ old('operating_hours', $profile->operating_hours) }}</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">WhatsApp Number</label>
+                                    <input type="text" name="whatsapp_number" class="form-control" value="{{ old('whatsapp_number', $profile->whatsapp_number) }}" placeholder="Contoh: 6281234567890">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Facebook URL</label>
+                                    <input type="url" name="facebook_url" class="form-control" value="{{ old('facebook_url', $profile->facebook_url) }}" placeholder="https://facebook.com/apotek...">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Instagram URL</label>
+                                    <input type="url" name="instagram_url" class="form-control" value="{{ old('instagram_url', $profile->instagram_url) }}" placeholder="https://instagram.com/apotek...">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Produk Unggulan (Landing Page)</label>
+                                    <select name="featured_products[]" class="form-control select2" multiple>
+                                        @foreach($obats as $obat)
+                                            <option value="{{ $obat->id }}" 
+                                                {{ is_array(old('featured_products', $profile->featured_products)) && in_array($obat->id, old('featured_products', $profile->featured_products)) ? 'selected' : '' }}>
+                                                {{ $obat->nama }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" name="is_public" value="1" {{ old('is_public', $profile->is_public) ? 'checked' : '' }}>
+                                        <span class="form-check-label">Tampilkan Landing Page Publik</span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
                         <div class="card-footer text-end mt-3">
@@ -198,4 +235,19 @@
         </div>
     </div>
 </div>
+
 @endsection
+
+@push('scripts')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('.select2').select2({
+            theme: 'bootstrap-5',
+            placeholder: "Pilih Produk Unggulan",
+            allowClear: true
+        });
+    });
+</script>
+@endpush

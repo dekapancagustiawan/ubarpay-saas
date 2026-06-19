@@ -28,13 +28,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $profile = App\Models\CompanyProfile::first();
-    if (!$profile) {
-        $profile = new App\Models\CompanyProfile();
-    }
-    $galleries = App\Models\CompanyGallery::all();
-    $testimonies = App\Models\CompanyTestimony::all();
-    return view('landing', compact('profile', 'galleries', 'testimonies'));
+    return view('platform_landing');
 })->name('landing');
 
 Route::middleware('throttle:login')->group(function () {
@@ -96,3 +90,6 @@ Route::middleware('auth', 'active.apotek', 'check.role', 'check.license', 'activ
     Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
 
 });
+
+// Public Apotek Landing Page
+Route::get('/{slug}', [App\Http\Controllers\CompanyProfileController::class, 'showLanding'])->name('apotek.landing');
