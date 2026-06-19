@@ -211,6 +211,15 @@
         </div>
 
         <button class="btn">Masuk</button>
+        
+        <div style="text-align: center; margin: 16px 0; color: var(--muted); font-size: 14px;">
+            Atau
+        </div>
+        
+        <a href="{{ route('google.login') }}" class="btn" style="background: #fff; color: #000; text-align: center; display: block; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <img src="https://www.google.com/favicon.ico" alt="Google" style="width: 16px;">
+            Continue with Google
+        </a>
     </form>
 
     <div class="extra">

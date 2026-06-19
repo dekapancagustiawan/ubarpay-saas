@@ -19,4 +19,14 @@ class Apotek extends Model
     {
         return $this->belongsToMany(User::class, 'apotek_users')->withTimestamps();
     }
+
+    public function licenses()
+    {
+        return $this->hasMany(License::class);
+    }
+
+    public function activeLicense()
+    {
+        return $this->hasOne(License::class)->where('status', 'trial')->orWhere('status', 'active')->latest();
+    }
 }

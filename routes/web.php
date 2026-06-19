@@ -42,7 +42,11 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('masuk.aplikasi');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware('auth', 'active.apotek', 'check.role', 'activity')->group(function () {
+// Google Auth
+Route::get('/auth/google', [\App\Http\Controllers\Auth\GoogleController::class, 'redirect'])->name('google.login');
+Route::get('/auth/google/callback', [\App\Http\Controllers\Auth\GoogleController::class, 'callback']);
+
+Route::middleware('auth', 'active.apotek', 'check.role', 'check.license', 'activity')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/company-profile', [App\Http\Controllers\CompanyProfileController::class, 'edit'])->name('company-profile.edit');
     Route::put('/company-profile', [App\Http\Controllers\CompanyProfileController::class, 'update'])->name('company-profile.update');

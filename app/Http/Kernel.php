@@ -68,5 +68,6 @@ class Kernel extends HttpKernel
         'check.role' => \App\Http\Middleware\CheckRolePermission::class,
         'activity' => \App\Http\Middleware\ActivityLogger::class,
         'active.apotek' => \App\Http\Middleware\SetActiveApotek::class,
+        'check.license' => \App\Http\Middleware\CheckLicense::class,
     ];
 }
