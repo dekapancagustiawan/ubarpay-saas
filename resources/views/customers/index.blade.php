@@ -90,6 +90,7 @@
     $(document).ready(function() {
         $('#datatable').DataTable({
             responsive: true,
+            destroy: true,
             autoWidth: false,
             language: {
                 "url": "{{ url('assets/json/datatable-id.json') }}",

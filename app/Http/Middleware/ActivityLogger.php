@@ -21,6 +21,11 @@ class ActivityLogger
 
             $user = Auth::user();
 
+            $payload = null;
+            if (in_array($request->method(), ['POST', 'PUT', 'PATCH', 'DELETE'])) {
+                $payload = json_encode($request->except(['password', 'password_confirmation', '_token', 'no_kartu']));
+            }
+
             ActivityLog::create([
                 'user_id'    => $user?->id,
                 'method'     => $request->method(),
@@ -29,6 +34,7 @@ class ActivityLogger
                 'ip'         => $request->ip(),
                 'user_agent' => $request->userAgent(),
                 'description'=> $this->getDescription($request),
+                'payload'    => $payload,
             ]);
         } catch (\Exception $e) {
             // jangan ganggu request kalau gagal log

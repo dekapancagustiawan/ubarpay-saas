@@ -335,6 +335,7 @@
 
         $('#datatable').DataTable({
             responsive: true,
+            destroy: true,
             pageLength: 10,
             language: {
                 "url": "{{ url('assets/json/datatable-id.json') }}",

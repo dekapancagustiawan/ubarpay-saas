@@ -18,6 +18,7 @@ class ActivityLog extends Model
         'ip',
         'user_agent',
         'description',
+        'payload',
     ];
 
     public function user()

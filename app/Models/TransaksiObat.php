@@ -17,6 +17,10 @@ class TransaksiObat extends Model
         'obat_id', 'stok_id', 'id_transaksi', 'tipe', 'jumlah', 'keterangan', 'user_id', 'harga_satuan', 'total_harga', 'customer_id', 'metode_pembayaran_id', 'no_kartu'
     ];
 
+    protected $casts = [
+        'no_kartu' => 'encrypted'
+    ];
+
     public function metodePembayaran()
     {
         return $this->belongsTo(MetodePembayaran::class, 'metode_pembayaran_id');
