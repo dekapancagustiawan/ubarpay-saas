@@ -278,3 +278,27 @@ When modifying a feature always generate:
 6. Code
 
 Never directly generate code without explaining the impact.
+
+## Freeze Mode
+
+The following assets are considered stable and immutable unless explicitly requested.
+
+roles
+
+menus
+
+menu_roles
+
+RBAC implementation
+
+Google Authentication
+
+Onboarding flow
+
+AI must not redesign these modules.
+
+AI must not optimize these modules.
+
+AI must not refactor these modules.
+
+AI must only extend functionality around them.
