@@ -38,6 +38,10 @@ class AuthController extends Controller
         }
 
         if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+            $user->last_login_at = now();
+            $user->save();
+
             $request->session()->regenerate();
             ActivityLogger::log("Login aplikasi", $request);
             return redirect()->intended('/dashboard');

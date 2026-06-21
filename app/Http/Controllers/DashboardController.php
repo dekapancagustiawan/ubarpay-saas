@@ -17,6 +17,10 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+        if (Auth::user()->role && Auth::user()->role->name === 'Admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
         $menus = Auth::user()->role->menus
             ->where('parent_id', null)
             ->where('is_active', true)

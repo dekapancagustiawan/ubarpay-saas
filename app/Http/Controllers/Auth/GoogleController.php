@@ -90,6 +90,9 @@ class GoogleController extends Controller
                 ]);
             }
 
+            $user->last_login_at = now();
+            $user->save();
+
             DB::commit();
 
             Auth::login($user);

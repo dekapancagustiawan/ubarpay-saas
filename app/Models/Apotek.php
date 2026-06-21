@@ -20,6 +20,21 @@ class Apotek extends Model
         return $this->belongsToMany(User::class, 'apotek_users')->withTimestamps();
     }
 
+    public function owner()
+    {
+        return $this->belongsToMany(User::class, 'apotek_users')
+            ->wherePivot('role', 'owner')
+            ->withTimestamps();
+    }
+
+    public function getOwnerUserAttribute()
+    {
+        if ($this->relationLoaded('users')) {
+            return $this->users->where('pivot.role', 'owner')->first() ?? $this->users->first();
+        }
+        return $this->users()->wherePivot('role', 'owner')->first() ?? $this->users()->first();
+    }
+
     public function licenses()
     {
         return $this->hasMany(License::class);

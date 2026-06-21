@@ -646,6 +646,28 @@ class DatabaseSeeder extends Seeder
             'parent_id' => $setting->id,
         ]);
 
+        // Platform Admin Menus
+        $admin_dashboard = Menu::updateOrCreate(['route' => 'admin.dashboard'], [
+            'title' => 'Apotek',
+            'icon' => 'server',
+            'order' => 2,
+            'is_active' => true,
+        ]);
+
+        $admin_payments = Menu::updateOrCreate(['route' => 'admin.payments.index'], [
+            'title' => 'Persetujuan Pembayaran',
+            'icon' => 'credit-card',
+            'order' => 3,
+            'is_active' => true,
+        ]);
+
+        $admin_plans = Menu::updateOrCreate(['route' => 'admin.plans.index'], [
+            'title' => 'Paket Langganan',
+            'icon' => 'package',
+            'order' => 4,
+            'is_active' => true,
+        ]);
+
         // 3. Create Profil Apotek (Company Profile) Menu and its sub-permissions
         $company_profile_menu = Menu::updateOrCreate(['route' => 'company-profile.edit'], [
             'title' => 'Profil Apotek',
@@ -783,8 +805,13 @@ class DatabaseSeeder extends Seeder
             $order_history_index->id
         ];
 
-        // Assign menus to Admin
-        $admin->menus()->syncWithoutDetaching($allMenuIds);
+        // Assign menus to Admin (including Platform Admin menus)
+        $adminMenuIds = array_merge($allMenuIds, [
+            $admin_dashboard->id,
+            $admin_payments->id,
+            $admin_plans->id,
+        ]);
+        $admin->menus()->syncWithoutDetaching($adminMenuIds);
 
         // Assign menus to Tenant Admin
         $tenantAdmin->menus()->syncWithoutDetaching($allMenuIds);

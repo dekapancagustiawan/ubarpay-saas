@@ -91,12 +91,25 @@ Route::middleware('auth', 'active.apotek', 'check.role', 'check.license', 'activ
 
     // Billing & SaaS License Module Routes
     Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
+    Route::post('/billing/select-plan', [\App\Http\Controllers\BillingController::class, 'selectPlan'])->name('billing.select-plan');
+    Route::post('/billing/cancel-invoice/{id}', [\App\Http\Controllers\BillingController::class, 'cancelInvoice'])->name('billing.cancel-invoice');
     Route::post('/billing/pay', [\App\Http\Controllers\BillingController::class, 'pay'])->name('billing.pay');
+
+    // Platform Admin Dashboard Routes
+    Route::get('/admin/dashboard', [\App\Http\Controllers\AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::post('/admin/apoteks/{id}/toggle-status', [\App\Http\Controllers\AdminDashboardController::class, 'toggleStatus'])->name('admin.apoteks.toggle-status');
 
     // Platform Admin Payments Approval Routes
     Route::get('/admin/payments', [\App\Http\Controllers\AdminPaymentController::class, 'index'])->name('admin.payments.index');
     Route::post('/admin/payments/{id}/approve', [\App\Http\Controllers\AdminPaymentController::class, 'approve'])->name('admin.payments.approve');
     Route::post('/admin/payments/{id}/reject', [\App\Http\Controllers\AdminPaymentController::class, 'reject'])->name('admin.payments.reject');
+
+    // Platform Admin Subscription Plan & Settings Management Routes
+    Route::get('/admin/plans', [\App\Http\Controllers\AdminPlanController::class, 'index'])->name('admin.plans.index');
+    Route::post('/admin/plans', [\App\Http\Controllers\AdminPlanController::class, 'store'])->name('admin.plans.store');
+    Route::put('/admin/plans/{id}', [\App\Http\Controllers\AdminPlanController::class, 'update'])->name('admin.plans.update');
+    Route::delete('/admin/plans/{id}', [\App\Http\Controllers\AdminPlanController::class, 'destroy'])->name('admin.plans.destroy');
+    Route::post('/admin/settings/qris', [\App\Http\Controllers\AdminPlanController::class, 'updateSettings'])->name('admin.settings.qris');
 
     // Notification Routes
     Route::get('/notifications/{id}/read', [\App\Http\Controllers\NotificationController::class, 'read'])->name('notifications.read');

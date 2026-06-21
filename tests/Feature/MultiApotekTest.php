@@ -62,7 +62,7 @@ class MultiApotekTest extends TestCase
     public function test_active_apotek_middleware_resolution()
     {
         // 1. Set up Role, Menu, and permissions for CheckRolePermission middleware
-        $role = Role::create(['name' => 'Admin']);
+        $role = Role::firstOrCreate(['name' => 'Tenant Admin']);
         $menu = Menu::create([
             'title' => 'Dashboard',
             'icon' => 'home',

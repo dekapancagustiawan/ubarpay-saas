@@ -34,6 +34,8 @@ class CheckRolePermission
             'user.setting',
             'user.update.setting',
             'billing.index',
+            'billing.select-plan',
+            'billing.cancel-invoice',
             'billing.pay',
             'notifications.read',
             'notifications.read-all'

@@ -146,6 +146,14 @@ class SaaSModuleTest extends TestCase
         Storage::fake('public');
         session(['active_apotek_id' => $this->apotek->id]);
 
+        // Create standard plan
+        $plan = \App\Models\Plan::create([
+            'name' => 'Standard Plan',
+            'price' => 150000,
+            'duration_days' => 30,
+            'is_active' => true,
+        ]);
+
         // Create expired license
         $license = License::create([
             'apotek_id' => $this->apotek->id,
@@ -154,21 +162,34 @@ class SaaSModuleTest extends TestCase
             'trial_ends_at' => now()->subDays(1),
         ]);
 
-        // 1. Submit payment
+        // 1. Select plan (creates draft invoice)
+        $responseSelect = $this->actingAs($this->tenantAdmin)->post(route('billing.select-plan'), [
+            'plan_id' => $plan->id,
+        ]);
+        $responseSelect->assertRedirect(route('billing.index'));
+
+        // 2. Submit payment receipt (transitions to pending)
         $file = UploadedFile::fake()->image('receipt.jpg');
         $response = $this->actingAs($this->tenantAdmin)->post(route('billing.pay'), [
-            'plan_name' => 'Standard Plan',
-            'amount' => 150000,
             'payment_receipt' => $file,
         ]);
         $response->assertRedirect(route('billing.index'));
 
-        $payment = Payment::where('apotek_id', $this->apotek->id)->first();
+        $payment = Payment::where('apotek_id', $this->apotek->id)->where('status', 'pending')->first();
         $this->assertNotNull($payment);
         $this->assertEquals('pending', $payment->status);
         $this->assertEquals('Standard Plan', $payment->plan_name);
 
-        // 2. Admin approves payment
+        // 2.5 Admin views pending payments page (checks counters and owner name)
+        $responseAdminView = $this->actingAs($this->superAdmin)->get(route('admin.payments.index'));
+        $responseAdminView->assertStatus(200);
+        $responseAdminView->assertSee('Pending Approval');
+        $responseAdminView->assertSee('Approved Today');
+        $responseAdminView->assertSee('Rejected Today');
+        $responseAdminView->assertSee('Monthly Revenue');
+        $responseAdminView->assertSee('Tenant Admin User');
+
+        // 3. Admin approves payment
         $responseApprove = $this->actingAs($this->superAdmin)->post(route('admin.payments.approve', $payment->id));
         $responseApprove->assertRedirect(route('admin.payments.index'));
 
@@ -183,9 +204,69 @@ class SaaSModuleTest extends TestCase
         $this->assertNotNull($license->subscription_ends_at);
 
         // Verify notification generated
-        $notification = InAppNotification::where('apotek_id', $this->apotek->id)->first();
+        $notification = InAppNotification::where('apotek_id', $this->apotek->id)
+            ->where('title', 'Pembayaran Disetujui')
+            ->first();
         $this->assertNotNull($notification);
         $this->assertEquals('Pembayaran Disetujui', $notification->title);
+    }
+
+    public function test_qris_checkout_and_admin_rejection_flow()
+    {
+        Storage::fake('public');
+        session(['active_apotek_id' => $this->apotek->id]);
+
+        // Create standard plan
+        $plan = \App\Models\Plan::create([
+            'name' => 'Standard Plan',
+            'price' => 150000,
+            'duration_days' => 30,
+            'is_active' => true,
+        ]);
+
+        // Create expired license
+        $license = License::create([
+            'apotek_id' => $this->apotek->id,
+            'status' => 'trial',
+            'trial_started_at' => now()->subDays(31),
+            'trial_ends_at' => now()->subDays(1),
+        ]);
+
+        // 1. Select plan (creates draft invoice)
+        $this->actingAs($this->tenantAdmin)->post(route('billing.select-plan'), [
+            'plan_id' => $plan->id,
+        ]);
+
+        // 2. Submit payment receipt (transitions to pending)
+        $file = UploadedFile::fake()->image('receipt.jpg');
+        $this->actingAs($this->tenantAdmin)->post(route('billing.pay'), [
+            'payment_receipt' => $file,
+        ]);
+
+        $payment = Payment::where('apotek_id', $this->apotek->id)->where('status', 'pending')->first();
+        $this->assertNotNull($payment);
+
+        // 3. Admin rejects payment with notes
+        $responseReject = $this->actingAs($this->superAdmin)->post(route('admin.payments.reject', $payment->id), [
+            'notes' => 'Bukti transfer tidak valid atau kurang jelas.',
+        ]);
+        $responseReject->assertRedirect(route('admin.payments.index'));
+
+        // Verify payment is rejected and notes are saved
+        $payment->refresh();
+        $this->assertEquals('rejected', $payment->status);
+        $this->assertEquals('Bukti transfer tidak valid atau kurang jelas.', $payment->notes);
+
+        // Verify license remains unchanged (expired / trial)
+        $license->refresh();
+        $this->assertEquals('trial', $license->status);
+
+        // Verify notification generated
+        $notification = InAppNotification::where('apotek_id', $this->apotek->id)
+            ->where('title', 'Pembayaran Ditolak')
+            ->first();
+        $this->assertNotNull($notification);
+        $this->assertStringContainsString('Bukti transfer tidak valid atau kurang jelas', $notification->message);
     }
 
     public function test_daily_scheduler_transitions_and_notifies()
