@@ -628,8 +628,55 @@ class DatabaseSeeder extends Seeder
             'order' => 1,
         ]);
 
-        // Assign menus ke Admin
-        $admin->menus()->syncWithoutDetaching([
+        // 1. Create/Update Tenant Admin Role
+        $tenantAdmin = Role::updateOrCreate(['name' => 'Tenant Admin']);
+
+        // 2. Create Billing & Subscription Menus
+        $billing_menu = Menu::updateOrCreate(['route' => 'billing.index'], [
+            'title' => 'Billing & Subscription',
+            'icon' => 'credit-card',
+            'parent_id' => $setting->id,
+            'order' => 2,
+            'is_active' => true,
+        ]);
+
+        $billing_pay = Menu::updateOrCreate(['route' => 'billing.pay'], [
+            'title' => 'Pay Subscription',
+            'is_active' => false,
+            'parent_id' => $setting->id,
+        ]);
+
+        // 3. Create Profil Apotek (Company Profile) Menu and its sub-permissions
+        $company_profile_menu = Menu::updateOrCreate(['route' => 'company-profile.edit'], [
+            'title' => 'Profil Apotek',
+            'icon' => 'file-text',
+            'order' => 99,
+            'is_active' => true,
+        ]);
+
+        $gallery_store = Menu::updateOrCreate(['route' => 'company-profile.gallery.store'], [
+            'title' => 'Add Gallery',
+            'is_active' => false,
+            'parent_id' => $company_profile_menu->id,
+        ]);
+        $gallery_destroy = Menu::updateOrCreate(['route' => 'company-profile.gallery.destroy'], [
+            'title' => 'Delete Gallery',
+            'is_active' => false,
+            'parent_id' => $company_profile_menu->id,
+        ]);
+        $testimony_store = Menu::updateOrCreate(['route' => 'company-profile.testimony.store'], [
+            'title' => 'Add Testimony',
+            'is_active' => false,
+            'parent_id' => $company_profile_menu->id,
+        ]);
+        $testimony_destroy = Menu::updateOrCreate(['route' => 'company-profile.testimony.destroy'], [
+            'title' => 'Delete Testimony',
+            'is_active' => false,
+            'parent_id' => $company_profile_menu->id,
+        ]);
+
+        // List of all menu IDs to assign
+        $allMenuIds = [
             $dashboard->id, 
             $sales->id, 
             $people->id,
@@ -714,19 +761,33 @@ class DatabaseSeeder extends Seeder
             $laporan_laba_rugi_pdf->id,
 
             $transaksi_detail->id,
-
             $setting_update->id,
 
-            //marketing
+            // marketing
             $landing_index->id,
             
             // setting
             $general_index->id,
             $account_index->id,
+            $billing_menu->id,
+            $billing_pay->id,
+            
+            // company profile
+            $company_profile_menu->id,
+            $gallery_store->id,
+            $gallery_destroy->id,
+            $testimony_store->id,
+            $testimony_destroy->id,
 
             // sales
             $order_history_index->id
-        ]);
+        ];
+
+        // Assign menus to Admin
+        $admin->menus()->syncWithoutDetaching($allMenuIds);
+
+        // Assign menus to Tenant Admin
+        $tenantAdmin->menus()->syncWithoutDetaching($allMenuIds);
 
         // Assign menu terbatas ke Staff
         $staff->menus()->syncWithoutDetaching([$dashboard->id, $setting->id, $account_index->id, $setting_update->id, $general_index->id]);

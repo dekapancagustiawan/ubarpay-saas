@@ -89,6 +89,18 @@ Route::middleware('auth', 'active.apotek', 'check.role', 'check.license', 'activ
 
     Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
 
+    // Billing & SaaS License Module Routes
+    Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
+    Route::post('/billing/pay', [\App\Http\Controllers\BillingController::class, 'pay'])->name('billing.pay');
+
+    // Platform Admin Payments Approval Routes
+    Route::get('/admin/payments', [\App\Http\Controllers\AdminPaymentController::class, 'index'])->name('admin.payments.index');
+    Route::post('/admin/payments/{id}/approve', [\App\Http\Controllers\AdminPaymentController::class, 'approve'])->name('admin.payments.approve');
+    Route::post('/admin/payments/{id}/reject', [\App\Http\Controllers\AdminPaymentController::class, 'reject'])->name('admin.payments.reject');
+
+    // Notification Routes
+    Route::get('/notifications/{id}/read', [\App\Http\Controllers\NotificationController::class, 'read'])->name('notifications.read');
+    Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])->name('notifications.read-all');
 });
 
 // Public Apotek Landing Page

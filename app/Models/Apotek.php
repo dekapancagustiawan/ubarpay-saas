@@ -27,6 +27,16 @@ class Apotek extends Model
 
     public function activeLicense()
     {
-        return $this->hasOne(License::class)->where('status', 'trial')->orWhere('status', 'active')->latest();
+        return $this->hasOne(License::class)->whereIn('status', ['trial', 'active'])->latest();
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function notifications()
+    {
+        return $this->hasMany(InAppNotification::class);
     }
 }

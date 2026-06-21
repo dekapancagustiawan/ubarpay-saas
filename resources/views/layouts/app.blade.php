@@ -61,6 +61,14 @@
         $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
         $stokMenipisCount = \App\Models\Stok::menipis()->count();
         $stokKadaluarsaCount = \App\Models\Stok::kadaluarsa()->count();
+        
+        $inAppNotifications = [];
+        if (Auth::check() && app(\App\Services\ApotekContext::class)->hasApotek()) {
+            $inAppNotifications = \App\Models\InAppNotification::where('is_read', false)->latest()->get();
+        }
+        $inAppNotifCount = count($inAppNotifications);
+        $totalNotifCount = $stokMenipisCount + $stokKadaluarsaCount + $inAppNotifCount;
+
         $menus = Auth::user()->role->menus
             ->where('parent_id', null)
             ->where('is_active', true)
@@ -83,12 +91,55 @@
                     <div class="nav-item dropdown d-none d-md-flex me-3">
                         <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
                             <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
-                            <span class="badge bg-red"></span>
+                            @if($totalNotifCount > 0)
+                                <span class="badge bg-red">{{ $totalNotifCount }}</span>
+                            @endif
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-card">
                             <div class="card">
-                                <div class="card-body">
-                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus ad amet consectetur exercitationem fugiat in ipsa ipsum, natus odio quidem quod repudiandae sapiente. Amet debitis et magni maxime necessitatibus ullam.
+                                <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                                    <div class="divide-y">
+                                        @if($totalNotifCount > 0)
+                                            @if ($stokMenipisCount > 0)
+                                                <div class="div-link py-2" data-link="{{ route('monitoring.index') }}" style="cursor: pointer;">
+                                                    <p class='m-0'>
+                                                        <small class='text-muted'>{{ date('d/m/Y H:i') }}</small><br>
+                                                        <strong>Stok obat menipis</strong>
+                                                    </p>
+                                                </div>
+                                            @endif
+                                            @if ($stokKadaluarsaCount > 0)
+                                                <div class="div-link py-2" data-link="{{ route('monitoring.index') }}" style="cursor: pointer;">
+                                                    <p class='m-0'>
+                                                        <small class='text-muted'>{{ date('d/m/Y H:i') }}</small><br>
+                                                        <strong>Stok obat kadaluarsa</strong>
+                                                    </p>
+                                                </div>
+                                            @endif
+                                            @foreach($inAppNotifications as $notif)
+                                                <div class="py-2 border-bottom d-flex justify-content-between align-items-start">
+                                                    <div>
+                                                        <p class='m-0 small'>
+                                                            <small class='text-muted'>{{ $notif->created_at->format('d/m/Y H:i') }}</small><br>
+                                                            <strong>{{ $notif->title }}</strong><br>
+                                                            <span class="text-muted">{{ $notif->message }}</span>
+                                                        </p>
+                                                    </div>
+                                                    <a href="{{ route('notifications.read', $notif->id) }}" class="btn btn-sm btn-ghost-success py-0 px-1 ms-2" title="Tandai dibaca">
+                                                        <i data-feather="check" style="width: 12px; height: 12px;"></i>
+                                                    </a>
+                                                </div>
+                                            @endforeach
+                                            <div class="text-center pt-2">
+                                                <form action="{{ route('notifications.read-all') }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-ghost-indigo py-0 px-2 small">Tandai Semua Dibaca</button>
+                                                </form>
+                                            </div>
+                                        @else 
+                                            <div class="text-center text-muted py-3"><small>Tidak ada pemberitahuan</small></div>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -124,7 +175,7 @@
                                 @endphp
                                 @if ($menu->children->where('is_active', true)->whereIn('id', $allowedMenuIds)->count() > 0)
                                     <li class="nav-item my-1 {{ $childActive ? 'active' : '' }}">
-                                        <a class="nav-link nav-link-main accordion-heading {{ $childActive ? '' : 'collapsed' }}" data-target="#menu_{{ $menu->id }}" data-toggle="collapse" aria-expanded="{{ $childActive ? true : false }}">
+                                        <a class="nav-link nav-link-main accordion-heading {{ $childActive ? '' : 'collapsed' }}" data-bs-target="#menu_{{ $menu->id }}" data-bs-toggle="collapse" aria-expanded="{{ $childActive ? true : false }}">
                                             <span class="nav-link-icon d-md-none d-lg-inline-block me-2">
                                                 <i data-feather="{{ $menu->icon }}"></i>
                                             </span>
@@ -188,33 +239,53 @@
                     <div class="nav-item dropdown d-none d-md-flex me-3">
                         <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
                             <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
-                            @if($stokMenipisCount + $stokKadaluarsaCount > 0)
-                                <span class="badge bg-red">{{ $stokMenipisCount + $stokKadaluarsaCount }}</span>
+                            @if($totalNotifCount > 0)
+                                <span class="badge bg-red">{{ $totalNotifCount }}</span>
                             @endif
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-card dropdown-notif">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="max-height: 350px; overflow-y: auto;">
                                     <div class="divide-y">
-                                        @if($stokMenipisCount + $stokKadaluarsaCount > 0)
+                                        @if($totalNotifCount > 0)
                                             @if ($stokMenipisCount > 0)
-                                                <div class="div-link" data-link="{{ route('monitoring.index') }}">
+                                                <div class="div-link py-2" data-link="{{ route('monitoring.index') }}" style="cursor: pointer;">
                                                     <p class='m-0'>
-                                                        <small class='text-muted'>{{ date('d/m/Y H:i:s') }}</small><br>
+                                                        <small class='text-muted'>{{ date('d/m/Y H:i') }}</small><br>
                                                         <strong>Stok obat menipis</strong>
                                                     </p>
                                                 </div>
                                             @endif
                                             @if ($stokKadaluarsaCount > 0)
-                                                <div class="div-link" data-link="{{ route('monitoring.index') }}">
+                                                <div class="div-link py-2" data-link="{{ route('monitoring.index') }}" style="cursor: pointer;">
                                                     <p class='m-0'>
-                                                        <small class='text-muted'>{{ date('d/m/Y H:i:s') }}</small><br>
+                                                        <small class='text-muted'>{{ date('d/m/Y H:i') }}</small><br>
                                                         <strong>Stok obat kadaluarsa</strong>
                                                     </p>
                                                 </div>
                                             @endif
+                                            @foreach($inAppNotifications as $notif)
+                                                <div class="py-2 border-bottom d-flex justify-content-between align-items-start text-start">
+                                                    <div>
+                                                        <p class='m-0 small'>
+                                                            <small class='text-muted'>{{ $notif->created_at->format('d/m/Y H:i') }}</small><br>
+                                                            <strong>{{ $notif->title }}</strong><br>
+                                                            <span class="text-muted">{{ $notif->message }}</span>
+                                                        </p>
+                                                    </div>
+                                                    <a href="{{ route('notifications.read', $notif->id) }}" class="btn btn-sm btn-ghost-success py-0 px-1 ms-2" title="Tandai dibaca">
+                                                        <i data-feather="check" style="width: 12px; height: 12px;"></i>
+                                                    </a>
+                                                </div>
+                                            @endforeach
+                                            <div class="text-center pt-2">
+                                                <form action="{{ route('notifications.read-all') }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-ghost-indigo py-0 px-2 small">Tandai Semua Dibaca</button>
+                                                </form>
+                                            </div>
                                         @else 
-                                            <div class="text-center text-muted"><small>Tidak ada pemberitahuan</small></div>
+                                            <div class="text-center text-muted py-3"><small>Tidak ada pemberitahuan</small></div>
                                         @endif
                                     </div>
                                 </div>

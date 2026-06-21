@@ -32,7 +32,11 @@ class CheckRolePermission
             'company-profile.testimony.store',
             'company-profile.testimony.destroy',
             'user.setting',
-            'user.update.setting'
+            'user.update.setting',
+            'billing.index',
+            'billing.pay',
+            'notifications.read',
+            'notifications.read-all'
         ];
 
         if (in_array($routeName, $alwaysAllowed)) {
