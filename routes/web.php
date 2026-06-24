@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('platform_landing');
+    return view('landing.index');
 })->name('landing');
 
 Route::middleware('throttle:login')->group(function () {
@@ -36,6 +36,9 @@ Route::middleware('throttle:login')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('masuk.aplikasi');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Registration CTA alias — redirects to login (Google OAuth is the registration flow)
+    Route::get('/register', [AuthController::class, 'showLogin'])->name('register');
 
     // Google Auth
     Route::get('/auth/google', [\App\Http\Controllers\Auth\GoogleController::class, 'redirect'])->name('google.login');
